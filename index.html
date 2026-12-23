@@ -67,7 +67,7 @@ footer{text-align:center;padding:28px 16px;font-weight:700;color:var(--soft)}
 dialog{border:3px solid var(--line);border-radius:28px;padding:0;max-width:min(720px,94vw);width:100%;background:var(--card);color:var(--ink);box-shadow:8px 8px 0 var(--line)}
 dialog::backdrop{background:rgba(42,29,51,.55)}
 .dhead{padding:24px 24px 18px;display:flex;gap:16px;align-items:center;border-bottom:3px solid var(--line)}
-.dhead svg{width:84px;height:84px;flex:none}
+#dart{flex:none;width:84px;height:84px}#dart svg{width:100%;height:100%;display:block}
 .dhead h3{font-size:30px;margin:0;line-height:1.05}
 .dbody{padding:20px 24px 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px}
 .dbody h4{font-family:Fredoka,sans-serif;font-size:20px;margin:0 0 10px}
@@ -75,9 +75,9 @@ dialog::backdrop{background:rgba(42,29,51,.55)}
 .dbody ol{padding-left:0;margin:0;list-style:none;counter-reset:s}
 .dbody ol li{counter-increment:s;position:relative;padding-left:40px;margin-bottom:12px}
 .dbody ol li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--sun);color:#3a1d0b;border:2px solid var(--line);display:grid;place-items:center;font:600 14px Fredoka,sans-serif}
-.close{margin-left:auto;align-self:flex-start;width:44px;height:44px;border-radius:50%;border:3px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
+.close{margin-left:auto;align-self:flex-start;flex:none;width:44px;height:44px;padding:0;line-height:1;display:grid;place-items:center;border-radius:50%;border:3px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
 :focus-visible{outline:3px solid var(--coral);outline-offset:3px}
-@media(max-width:760px){.hero .wrap,.about .wrap,.dbody{grid-template-columns:minmax(0,1fr)}.art{order:-1;max-width:420px}nav .links{margin-left:0}.search{margin-left:0;width:100%}.search input{width:100%}}
+@media(max-width:760px){.hero .wrap,.about .wrap,.dbody{grid-template-columns:minmax(0,1fr)}dialog{max-width:calc(100vw - 24px)}.dhead{padding:16px;gap:12px;align-items:flex-start}#dart{width:56px;height:56px}.dhead h3{font-size:22px;overflow-wrap:anywhere}.dbody{padding:16px 18px 22px}.art{order:-1;max-width:420px}nav .links{margin-left:0}.search{margin-left:0;width:100%}.search input{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.card:nth-child(n){transform:none}}
 </style>
 </head>
