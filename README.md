@@ -6,6 +6,8 @@ The whole site is one static page, `index.html`. It needs no build step and no s
 
 ## Adding or changing recipes
 
-Recipes live in the `R` array in the `<script>` at the bottom of `index.html`. Each recipe has a title, difficulty, time, cuisine, ingredients and steps, and its card picture is a small inline SVG in the `art` object with the same `id`.
+Recipes live in the `R` array in the `<script>` at the bottom of `index.html`. Each recipe has a title, difficulty, time, cuisine, ingredients and steps, and `c` is the background colour behind its picture. To use a real photo, put it in `images/` and set `img` on the recipe. Without a photo, the card shows the drawing in the `art` object with the same `id`.
 
 This repository is the main copy of the site. Edit `index.html`, commit to `main`, and GitHub Pages republishes the site within a minute or two.
+
+The opening slider is the `S` array: one line per featured dish, with its recipe `id`, giant word, colours and floating ingredients (drawn in `B`).

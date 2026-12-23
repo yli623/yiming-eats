@@ -7,164 +7,268 @@
 <meta name="description" content="Weekend cooking for busy weekdays: easy to medium recipes from around the world, sized for two, using regular grocery store ingredients.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#fff4e0,#2a1d33);--ink:light-dark(#3a1d0b,#fbecd9);--soft:light-dark(#7a4a2a,#d9c2d8);
---coral:#ff7a59;--sun:#ffc93c;--mint:#5fd3b0;--lilac:#b9a6ff;--pink:#ff8fb8;
---card:light-dark(#ffffff,#3a2846);--line:light-dark(#3a1d0b,#120a17)}
+--bg:light-dark(#ffffff,#1c110d);--ink:light-dark(#32150c,#fbeadb);--soft:light-dark(#6d4a3c,#d0b2a2);
+--hero:light-dark(#f8cc4e,#4b2d10);--heroink:light-dark(#32150c,#ffe2a0);
+--btn:light-dark(#32150c,#f8cc4e);--btnink:light-dark(#ffffff,#32150c);
+--red:light-dark(#c22f1c,#ff8f75);--rule:light-dark(#ecdfd6,#46302a);--field:light-dark(#f6efea,#2d1d17);
+--about:#a92a1a;--slide:#7a3b16;--on:#ffffff;--display:Caprasimo,"Cooper Black",Georgia,serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.logo,button,.chip{font-family:Fredoka,Nunito,system-ui,sans-serif}
-a{color:inherit}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+html{scroll-padding-top:66px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,.logo{font-family:var(--display);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+a{color:inherit}img{max-width:100%}
+.band{padding:clamp(48px,6vw,88px) max(5vw,20px)}
 .wrap{max-width:1240px;margin:0 auto}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
-.logo{font-weight:700;font-size:26px;text-decoration:none;display:flex;align-items:center;gap:8px}
-.logo span{background:var(--coral);color:#3a1d0b;border:3px solid var(--line);border-radius:12px;padding:0 8px;transform:rotate(-4deg);display:inline-block}
-nav .links{margin-left:auto;display:flex;gap:18px;font-weight:700}
-nav .links a{text-decoration:none;padding:8px 2px}
-nav .links a:hover{text-decoration:underline wavy var(--coral)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
-h1{font-size:clamp(40px,6vw,64px);line-height:1.02;margin:0 0 16px;font-weight:700}
-.hero p{font-size:19px;color:var(--soft);max-width:34ch;margin:0 0 24px}
-.cta{display:inline-flex;align-items:center;gap:8px;background:var(--sun);color:#3a1d0b;border:3px solid var(--line);border-radius:999px;padding:12px 24px;font-size:19px;font-weight:600;text-decoration:none;box-shadow:4px 4px 0 var(--line);transition:transform .15s}
-.cta:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--line)}
-.art svg{width:100%;height:auto;display:block}
-.stats{display:flex;gap:28px;margin-top:28px;flex-wrap:wrap}
-.stats b{display:block;font-family:Fredoka,sans-serif;font-size:34px;line-height:1}
-.stats span{font-size:14px;color:var(--soft)}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:24px}
-h2{font-size:clamp(32px,4vw,44px);line-height:1.05;margin:0 0 18px}
-.chip{min-height:44px;padding:8px 18px;border:3px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:16px;font-weight:600;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.search{margin-left:auto;display:flex;align-items:center;gap:8px;border:3px solid var(--line);border-radius:999px;background:var(--card);padding:0 14px;min-height:44px}
-.search input{border:0;background:transparent;color:var(--ink);font:16px Nunito,sans-serif;outline:0;width:180px;padding:8px 0}
-.search:focus-within{outline:3px solid var(--coral);outline-offset:2px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px}
-.card{border:3px solid var(--line);border-radius:24px;background:var(--card);box-shadow:5px 5px 0 var(--line);overflow:hidden;cursor:pointer;text-align:left;padding:0;color:inherit;font:inherit;display:flex;flex-direction:column;transition:transform .15s}
-.card:nth-child(odd){transform:rotate(-1deg)}.card:nth-child(even){transform:rotate(1deg)}
-.card:hover,.card:focus-visible{transform:rotate(0) translate(-3px,-3px);box-shadow:8px 8px 0 var(--line);outline:0}
-.card .pic{height:150px;display:grid;place-items:center;border-bottom:3px solid var(--line)}
-.card .pic svg{width:110px;height:110px}.card .pic img.photo,#dart img.photo{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}#dart img.photo{border-radius:16px;border:3px solid var(--line)}.card .pic:has(img.photo){display:block}
-.card .body{padding:16px 18px 20px}
-.card h3{font-size:22px;margin:0 0 6px;line-height:1.15}
-.card p{margin:0 0 12px;color:var(--soft);font-size:15px}
-.meta{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:700}
-.meta span{border:2px solid var(--line);border-radius:999px;padding:2px 10px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+nav{position:sticky;top:0;z-index:5;background:var(--slide);color:var(--on);transition:background .6s,color .3s}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:12px max(5vw,20px);max-width:none}
+.logo{font-size:26px;text-decoration:none}
+.links{display:flex;gap:24px;font-weight:600}
+.links a{text-decoration:none;padding:10px 0}
+.links a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+
+.hero{position:relative;height:calc(100svh - 68px);min-height:540px;max-height:940px;overflow:hidden;background:var(--slide);color:var(--on);transition:color .3s;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.slide{position:absolute;inset:0;overflow:hidden;visibility:hidden;cursor:pointer}
+.slide.was{visibility:visible;z-index:1}.slide.on{visibility:visible;z-index:2}
+.word{position:absolute;left:0;right:0;top:-1%;text-align:center;font:400 min(calc(150vw/var(--n)),56svh,520px)/1 var(--display);letter-spacing:-.02em;white-space:nowrap}
+.plate{position:absolute;left:50%;top:57%;width:min(76svh,58vw,720px);aspect-ratio:4/3;transform:translate(-50%,-50%)}
+.plate svg,.bit svg{width:100%;height:100%;display:block;overflow:visible}
+.bit{position:absolute;width:var(--w);aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--r))}
+.slide.on.go{animation:wipe .85s cubic-bezier(.65,0,.2,1)}
+.go .word{animation:slip .95s cubic-bezier(.2,.8,.2,1)}
+.go .plate{animation:roll 1.05s cubic-bezier(.2,.8,.2,1)}
+.go .bit{animation:drift 1.15s cubic-bezier(.2,.8,.2,1)}
+@keyframes wipe{from{clip-path:inset(0 var(--cr) 0 var(--cl))}to{clip-path:inset(0)}}
+@keyframes slip{from{transform:translateX(calc(var(--d)*30vw))}}
+@keyframes roll{from{transform:translate(calc(-50% + var(--d)*45vw),-50%) rotate(calc(var(--d)*50deg))}}
+@keyframes drift{from{transform:translate(calc(-50% + var(--d)*var(--far)),-50%) rotate(calc(var(--r) + var(--d)*90deg))}}
+.over{position:absolute;z-index:3;inset:auto max(5vw,20px) clamp(24px,4.5vh,44px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;pointer-events:none}
+.over button{pointer-events:auto}
+h1{font-size:clamp(28px,3vw,42px);max-width:10em}
+.now{flex:none;width:clamp(290px,26vw,320px)}
+.now h2{font-size:clamp(22px,2vw,28px)}
+.now .meta{margin:8px 0 16px}
+.row{display:flex;align-items:center;gap:8px}
+.cta{border:0;background:var(--on);color:var(--slide);border-radius:999px;padding:0 22px;min-height:48px;font:700 16px Figtree,system-ui,sans-serif;cursor:pointer;margin-right:auto;white-space:nowrap}
+.cta:hover{text-decoration:underline;text-underline-offset:4px}
+.arr{flex:none;width:48px;height:48px;padding:0;border:2px solid currentColor;border-radius:50%;background:transparent;color:inherit;cursor:pointer;display:grid;place-items:center}
+.arr:hover{background:var(--on);color:var(--slide)}
+.arr svg{width:20px;height:20px}
+.hero :focus-visible{outline-color:currentColor}
+.cta:focus-visible{outline-color:var(--on)!important}
+.intro{font-size:19px;max-width:60ch;margin:16px 0 0}
+
+h2{font-size:clamp(34px,4.2vw,52px)}
+.tools{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin:24px 0 36px}
+#chips{display:flex;gap:8px}
+.chip{min-height:44px;padding:8px 20px;border:0;border-radius:999px;background:var(--field);color:var(--ink);font:600 16px Figtree,system-ui,sans-serif;cursor:pointer}
+.chip:hover{text-decoration:underline;text-underline-offset:4px}
+.chip[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.search{margin-left:auto;display:flex;align-items:center;gap:10px;background:var(--field);border-radius:999px;padding:0 18px;min-height:44px}
+.search svg{flex:none;width:18px;height:18px}
+.search input{border:0;background:transparent;color:var(--ink);font:16px Figtree,system-ui,sans-serif;outline:0;width:220px;padding:10px 0}
+.search input::placeholder{color:var(--soft);opacity:1}
+.search:focus-within{outline:3px solid var(--red);outline-offset:2px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:44px 28px}
+.card{position:relative}
+.pic{aspect-ratio:4/3;border-radius:20px;overflow:hidden}
+.pic svg,.pic img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .4s}
+.card:hover .pic>*{transform:scale(1.05)}
+.card h3{font-size:25px;margin:18px 0 6px}
+.card h3 button{all:unset;cursor:pointer}
+.card h3 button::after{content:"";position:absolute;inset:0;border-radius:20px}
+.card h3 button:focus-visible::after{outline:3px solid var(--red);outline-offset:5px}
+.card:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.card p{margin:0 0 8px;color:var(--soft);font-size:16px}
+.meta{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:15px;font-weight:700}
+.meta .lvl{color:var(--red)}
 .empty{font-size:18px;color:var(--soft)}
-.note{font-size:14px;color:var(--soft);margin:22px 0 0}
-.about{background:var(--mint);color:#0c3327;border-block:3px solid var(--line)}
-.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;align-items:center}
-.about h2{margin-bottom:10px}
-.about ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
-.about li{background:#fff;border:3px solid #0c3327;border-radius:18px;padding:14px 16px;font-weight:600}
-.about li b{display:block;font-family:Fredoka,sans-serif;font-size:20px}
-footer{text-align:center;padding:28px 16px;font-weight:700;color:var(--soft)}
-dialog{border:3px solid var(--line);border-radius:28px;padding:0;max-width:min(720px,94vw);width:100%;background:var(--card);color:var(--ink);box-shadow:8px 8px 0 var(--line)}
-dialog::backdrop{background:rgba(42,29,51,.55)}
-.dhead{padding:24px 24px 18px;display:flex;gap:16px;align-items:center;border-bottom:3px solid var(--line)}
-#dart{flex:none;width:84px;height:84px}#dart svg{width:100%;height:100%;display:block}
-.dhead h3{font-size:30px;margin:0;line-height:1.05}
-.dbody{padding:20px 24px 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px}
-.dbody h4{font-family:Fredoka,sans-serif;font-size:20px;margin:0 0 10px}
-.dbody ul{padding-left:20px;margin:0}
-.dbody ol{padding-left:0;margin:0;list-style:none;counter-reset:s}
-.dbody ol li{counter-increment:s;position:relative;padding-left:40px;margin-bottom:12px}
-.dbody ol li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--sun);color:#3a1d0b;border:2px solid var(--line);display:grid;place-items:center;font:600 14px Fredoka,sans-serif}
-.close{margin-left:auto;align-self:flex-start;flex:none;width:44px;height:44px;padding:0;line-height:1;display:grid;place-items:center;border-radius:50%;border:3px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
-:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
-@media(max-width:760px){.hero .wrap,.about .wrap,.dbody{grid-template-columns:minmax(0,1fr)}dialog{max-width:calc(100vw - 24px)}.dhead{padding:16px;gap:12px;align-items:flex-start}#dart{width:56px;height:56px}.dhead h3{font-size:22px;overflow-wrap:anywhere}.dbody{padding:16px 18px 22px}.art{order:-1;max-width:420px}nav .links{margin-left:0}.search{margin-left:0;width:100%}.search input{width:100%}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.card:nth-child(n){transform:none}}
+.note{font-size:15px;color:var(--soft);margin:40px 0 0}
+
+.about{background:var(--about);color:#fff}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.about img{display:block;width:100%;height:auto;border-radius:20px}
+.about p{font-size:18px;margin:18px 0 0;max-width:46ch}
+.about ul{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.about li b{display:block;font:400 23px/1.15 var(--display);color:#ffd766;margin-bottom:6px}
+footer{background:var(--about);color:#fff;padding:0 max(5vw,20px) 36px;font-size:15px}
+
+dialog{border:0;border-radius:28px;padding:0;width:min(940px,calc(100vw - 32px));max-width:none;max-height:min(880px,calc(100dvh - 32px));background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--soft) transparent}
+dialog::backdrop{background:rgba(35,14,8,.7)}
+.close{position:sticky;top:14px;z-index:2;float:right;margin:14px 14px -60px 0;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:#fff;color:#32150c;cursor:pointer;display:grid;place-items:center}
+.close svg{width:18px;height:18px}
+.dhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--hero);color:var(--heroink)}
+.dhead>div:last-child{padding:72px 36px 36px;align-self:end}
+.dhead h3{font-size:clamp(30px,4vw,42px)}
+.dhead .meta{margin-top:14px;font-size:16px}.dhead .meta .lvl{color:inherit}
+#dart{min-height:300px;position:relative}
+#dart>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dbody{padding:36px 80px 36px 36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:44px}
+.dbody h4{font-size:25px;margin-bottom:10px}
+.dbody ul,.dbody ol{list-style:none;padding:0;margin:0}
+.dbody ul li{padding:10px 0;border-bottom:1px solid var(--rule)}
+.dbody ol{counter-reset:s}
+.dbody ol li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);padding:9px 0 11px;font-size:18px}
+.dbody ol li::before{content:counter(s);font:400 25px/1.15 var(--display);color:var(--red)}
+.dbody .note{margin-top:20px}.dbody .note:empty{display:none}
+
+@media(orientation:portrait) and (min-width:761px){.hero{max-height:860px}.plate{width:76vw;top:52%}}
+@media(max-width:760px){
+.about .wrap,.dhead,.dbody{grid-template-columns:minmax(0,1fr)}
+.hero{min-height:560px}
+.word{top:13%;font-size:min(calc(150vw/var(--n)),30svh)}
+.plate{top:48%;width:min(96vw,56svh)}
+.over{display:block;inset:16px 20px 24px;display:flex;flex-direction:column;align-items:stretch}
+h1{font-size:26px}.now{width:auto}.now h2{font-size:26px}.now .meta{margin:4px 0 14px}
+.bit{width:calc(var(--w)*1.15)}
+.search{margin-left:0;width:100%}.search input{width:100%}
+.close{float:none;top:0;width:100%;height:52px;margin:0;border-radius:0;padding:0 20px;justify-items:end;background:var(--hero);color:var(--heroink)}
+#dart{min-height:0;aspect-ratio:16/10}.dhead>div:last-child{padding:24px 20px}.dbody{padding:28px 20px;gap:32px}
+}
+@media(max-width:480px){.about ul{grid-template-columns:minmax(0,1fr);gap:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.card:hover .pic>*{transform:none}.go,.go *{animation:none!important}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a class="logo" href="#top">Yiming <span>eats</span></a><div class="links"><a href="#recipes">Recipes</a><a href="#about">About</a></div></div></nav>
+<nav><div class="wrap"><a class="logo" href="#top">Yiming eats</a><div class="links"><a href="#recipes">Recipes</a><a href="#about">About</a></div></div></nav>
 
-<header class="band hero" id="top"><div class="wrap">
-<div>
+<header class="hero" id="top" role="region" aria-roledescription="carousel" aria-label="Featured dishes">
+<div id="slides" aria-hidden="true"></div>
+<div class="over">
 <h1>Weekend cooking for busy weekdays</h1>
-<p>Easy to medium recipes from around the world for people who code, ship and meet all week, then cook on Saturday. Everything comes from a regular grocery store.</p>
-<a class="cta" href="#recipes">Plan this weekend &rarr;</a>
-<div class="stats"><div><b id="count">9</b><span>recipes</span></div><div><b>2</b><span>servings each</span></div><div><b>1</b><span>grocery run</span></div></div>
+<div class="now">
+<div aria-live="polite"><h2 id="stitle"></h2><div class="meta" id="smeta"></div></div>
+<div class="row"><button class="cta" id="sopen">See the recipe</button>
+<button class="arr" id="prev" aria-label="Previous dish"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg></button>
+<button class="arr" id="next" aria-label="Next dish"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button></div>
 </div>
-<div class="art" aria-hidden="true">
-<svg viewBox="0 0 520 440">
-<circle cx="270" cy="230" r="190" fill="#ffc93c" stroke="#3a1d0b" stroke-width="5"/>
-<ellipse cx="270" cy="390" rx="170" ry="22" fill="#3a1d0b" opacity=".18"/>
-<g transform="rotate(-8 270 260)">
-<circle cx="270" cy="260" r="135" fill="#f3c27a" stroke="#3a1d0b" stroke-width="5"/>
-<circle cx="270" cy="260" r="110" fill="#ff7a59" stroke="#3a1d0b" stroke-width="4"/>
-<path d="M175 225 Q205 200 240 220 Q275 245 310 215 Q345 190 365 230 Q370 290 330 320 Q290 345 245 335 Q195 320 178 280Z" fill="#fff6e8" stroke="#3a1d0b" stroke-width="3"/>
-<g fill="#d43c2a" stroke="#3a1d0b" stroke-width="3"><circle cx="225" cy="240" r="17"/><circle cx="310" cy="235" r="17"/><circle cx="270" cy="300" r="17"/><circle cx="330" cy="295" r="15"/></g>
-<g fill="#3e9b4f" stroke="#3a1d0b" stroke-width="2.5"><path d="M250 255 q14 -18 26 0 q-12 10 -26 0z"/><path d="M200 290 q14 -18 26 0 q-12 10 -26 0z"/><path d="M300 265 q14 -18 26 0 q-12 10 -26 0z"/></g>
-<path d="M270 260 L405 260" stroke="#3a1d0b" stroke-width="3"/><path d="M270 260 L210 140" stroke="#3a1d0b" stroke-width="3"/>
-</g>
-<g transform="translate(400 70) rotate(14)"><rect x="0" y="0" width="92" height="66" rx="14" fill="#5fd3b0" stroke="#3a1d0b" stroke-width="4"/><text x="46" y="44" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="26" font-weight="700" fill="#0c3327">yum</text></g>
-<g transform="translate(40 300) rotate(-12)"><path d="M0 40 Q0 0 40 0 Q80 0 80 40 Z" fill="#ff8fb8" stroke="#3a1d0b" stroke-width="4"/><rect x="-6" y="38" width="92" height="16" rx="8" fill="#b9a6ff" stroke="#3a1d0b" stroke-width="4"/></g>
-<g fill="#3a1d0b"><circle cx="90" cy="110" r="6"/><circle cx="470" cy="330" r="7"/><circle cx="130" cy="60" r="4"/><circle cx="440" cy="200" r="4"/></g>
-</svg>
 </div>
-</div></header>
+</header>
 
 <main class="band" id="recipes"><div class="wrap">
 <h2>This weekend's menu</h2>
+<p class="intro">Easy to medium recipes from around the world for people who code, ship and meet all week, then cook on Saturday. Everything comes from a regular grocery store.</p>
 <div class="tools">
 <div role="group" aria-label="Filter by difficulty" id="chips"></div>
-<label class="search" for="q"><span aria-hidden="true">&#9906;</span><input id="q" type="search" placeholder="Search recipes" aria-label="Search recipes"></label>
+<label class="search" for="q"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg><input id="q" type="search" placeholder="Search recipes" aria-label="Search recipes"></label>
 </div>
-<div class="grid" id="grid"></div>
-<p class="note">Starter recipes for now, with more on the way.</p>
+<div class="grid" id="grid" aria-live="polite"></div>
+<p class="note"><span id="count">9</span> starter recipes for now, most serving 2, with more on the way.</p>
 </div></main>
 
 <section class="band about" id="about"><div class="wrap">
-<div><h2>Hi, I'm Yiming</h2><p>I work in tech, so my weekdays are full and my cooking happens on weekends. These are the dishes I use to try new food without a long shopping list or a free afternoon.</p></div>
-<ul><li><b>Easy or medium</b>Each recipe says which, so you can pick by your energy level.</li><li><b>Regular grocery store</b>No specialty shops or hard-to-find ingredients.</li><li><b>Food from everywhere</b>Italian, Korean, French and more on the way.</li><li><b>Sized for two</b>Enough for dinner, not a week of leftovers.</li></ul>
+<img src="images/dinner-plate.jpg" width="1200" height="948" loading="lazy" alt="A dinner plate with French onion soup, toast, roast meat, potatoes, a popover and kale salad">
+<div><h2>Hi, I'm Yiming</h2><p>I work in tech, so my weekdays are full and my cooking happens on weekends. These are the dishes I use to try new food without a long shopping list or a free afternoon.</p>
+<ul><li><b>Easy or medium</b>Each recipe says which, so you can pick by your energy level.</li><li><b>Regular grocery store</b>No specialty shops or hard-to-find ingredients.</li><li><b>Food from everywhere</b>Italian, Korean, French and more on the way.</li><li><b>Sized for two</b>Enough for dinner, not a week of leftovers.</li></ul></div>
 </div></section>
 
-<footer>Cooked on weekends, for people with busy weeks &middot; Yiming eats</footer>
+<footer><div class="wrap">Cooked on weekends, for people with busy weeks</div></footer>
 
-<dialog id="dlg" aria-labelledby="dtitle"><div class="dhead"><div id="dart"></div><div><h3 id="dtitle"></h3><div class="meta" id="dmeta" style="margin-top:8px"></div></div><button class="close" id="dclose" aria-label="Close recipe">&times;</button></div><div class="dbody"><div><h4>You'll need</h4><ul id="ding"></ul></div><div><h4>Steps</h4><ol id="dsteps"></ol><p class="note" id="dsrc"></p></div></div></dialog>
+<dialog id="dlg" aria-labelledby="dtitle"><button class="close" id="dclose" aria-label="Close recipe"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17"/></svg></button><div class="dhead"><div id="dart"></div><div><h3 id="dtitle"></h3><div class="meta" id="dmeta"></div></div></div><div class="dbody"><div><h4>You'll need</h4><ul id="ding"></ul></div><div><h4>Steps</h4><ol id="dsteps"></ol><p class="note" id="dsrc"></p></div></div></dialog>
 
 <script>
 {
+// Overhead dish pictures for recipes without a photo. Drawn on a 240x180 canvas, centred on 120,90.
+const C=(x,y,r,f,o=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" opacity="${o}"/>`;
+const E=(x,y,a,b,f,t=0,o=1)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" opacity="${o}" transform="rotate(${t} ${x} ${y})"/>`;
+const P=(d,f,x='')=>`<path d="${d}" fill="${f}" ${x}/>`;
+const L=(d,c,w,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
+const leaf=(x,y,t,s=1,f='#3f7d3a')=>`<g transform="translate(${x} ${y}) rotate(${t}) scale(${s})">${P('M0 0Q9-11 24 0Q9 11 0 0Z',f)}${L('M3 0H19','#fff',1,'opacity=".35"')}</g>`;
+// n points spread evenly inside a circle of radius r
+const spread=(n,r,fn,x=120,y=90)=>Array.from({length:n},(_,i)=>{const a=i*2.4,d=r*Math.sqrt((i+.5)/n);return fn(+(x+d*Math.cos(a)).toFixed(1),+(y+d*Math.sin(a)).toFixed(1),i)}).join('');
+const plate=(r,rim='#fffaf2',well='#f1e6d8')=>C(127,99,r,'#32150c',.22)+C(120,90,r,rim)+C(120,90,r*.8,well);
+const dish=s=>`<svg viewBox="0 0 240 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`;
 const art={
-pizza:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#f3c27a" stroke="#3a1d0b" stroke-width="4"/><circle cx="50" cy="50" r="31" fill="#ff7a59" stroke="#3a1d0b" stroke-width="3"/><g fill="#fff6e8" stroke="#3a1d0b" stroke-width="2"><circle cx="40" cy="42" r="8"/><circle cx="62" cy="56" r="9"/></g><g fill="#d43c2a" stroke="#3a1d0b" stroke-width="2"><circle cx="58" cy="36" r="6"/><circle cx="40" cy="62" r="6"/></g></svg>',
-pudding:'<svg viewBox="0 0 100 100"><path d="M14 46 H86 Q84 84 50 86 Q16 84 14 46Z" fill="#b9a6ff" stroke="#3a1d0b" stroke-width="4"/><ellipse cx="50" cy="46" rx="36" ry="10" fill="#fff6e8" stroke="#3a1d0b" stroke-width="3"/><g fill="#a0522d"><circle cx="40" cy="45" r="2.5"/><circle cx="55" cy="43" r="2.5"/><circle cx="62" cy="48" r="2.5"/></g><path d="M66 30 L80 12" stroke="#3a1d0b" stroke-width="4" stroke-linecap="round"/></svg>',
-bread:'<svg viewBox="0 0 100 100"><path d="M14 70 Q10 30 50 28 Q90 30 86 70 Z" fill="#e8a65a" stroke="#3a1d0b" stroke-width="4"/><rect x="12" y="66" width="76" height="12" rx="6" fill="#c98339" stroke="#3a1d0b" stroke-width="4"/><g stroke="#3a1d0b" stroke-width="3" stroke-linecap="round"><path d="M34 40 l8 14"/><path d="M48 36 l8 14"/><path d="M62 40 l8 14"/></g></svg>',
-bulgogi:'<svg viewBox="0 0 100 100"><path d="M12 46 H88 Q86 86 50 88 Q14 86 12 46Z" fill="#5fd3b0" stroke="#3a1d0b" stroke-width="4"/><ellipse cx="50" cy="46" rx="38" ry="10" fill="#fff6e8" stroke="#3a1d0b" stroke-width="3"/><g stroke="#3a1d0b" stroke-width="2.5" fill="#8a3b1f"><path d="M26 44 q8 -10 18 -2 q-8 6 -18 2z"/><path d="M48 40 q10 -10 20 0 q-10 6 -20 0z"/></g><g fill="#3e9b4f"><circle cx="66" cy="48" r="3"/><circle cx="36" cy="50" r="3"/></g><path d="M70 30 L86 8 M76 32 L92 12" stroke="#3a1d0b" stroke-width="4" stroke-linecap="round"/></svg>',
-turkey:'<svg viewBox="0 0 100 100"><ellipse cx="50" cy="80" rx="40" ry="8" fill="#fff6e8" stroke="#3a1d0b" stroke-width="3"/><path d="M22 62 Q18 34 46 30 Q72 28 78 52 Q80 72 54 76 Q30 78 22 62Z" fill="#c9762f" stroke="#3a1d0b" stroke-width="4"/><path d="M74 46 L90 30" stroke="#3a1d0b" stroke-width="6" stroke-linecap="round"/><circle cx="91" cy="28" r="5" fill="#fff6e8" stroke="#3a1d0b" stroke-width="3"/><path d="M36 44 q8 -6 18 -2" stroke="#ffd27a" stroke-width="4" fill="none" stroke-linecap="round"/><g fill="#3e9b4f"><circle cx="40" cy="58" r="3"/><circle cx="58" cy="54" r="3"/></g></svg>',
-potato:'<svg viewBox="0 0 100 100"><ellipse cx="50" cy="58" rx="40" ry="24" fill="#a8693a" stroke="#3a1d0b" stroke-width="4"/><path d="M24 52 Q50 36 76 52 Q50 66 24 52Z" fill="#fff1c4" stroke="#3a1d0b" stroke-width="3"/><rect x="42" y="42" width="16" height="10" rx="3" fill="#ffd27a" stroke="#3a1d0b" stroke-width="2.5"/><g fill="#3e9b4f"><circle cx="34" cy="54" r="2.5"/><circle cx="64" cy="52" r="2.5"/><circle cx="56" cy="58" r="2.5"/></g></svg>',
-soup:'<svg viewBox="0 0 100 100"><path d="M14 44 H86 L80 84 Q50 92 20 84Z" fill="#fff6e8" stroke="#3a1d0b" stroke-width="4"/><path d="M14 44 Q20 26 50 26 Q80 26 86 44 Q84 52 76 50 Q70 58 60 50 Q50 58 40 50 Q30 58 24 50 Q16 52 14 44Z" fill="#ffc93c" stroke="#3a1d0b" stroke-width="3"/><g fill="#c98339"><circle cx="38" cy="36" r="4"/><circle cx="58" cy="34" r="5"/><circle cx="70" cy="40" r="3"/></g><path d="M86 56 q10 4 0 14" stroke="#3a1d0b" stroke-width="4" fill="none"/></svg>',
-pannacotta:'<svg viewBox="0 0 100 100"><ellipse cx="50" cy="84" rx="38" ry="7" fill="#fff6e8" stroke="#3a1d0b" stroke-width="3"/><path d="M28 80 L34 34 Q50 26 66 34 L72 80 Q50 88 28 80Z" fill="#fffaf0" stroke="#3a1d0b" stroke-width="4"/><path d="M33 40 Q50 32 67 40 L66 48 Q58 54 52 46 Q44 54 34 48Z" fill="#c98339" stroke="#3a1d0b" stroke-width="2.5"/><g fill="#fff"><circle cx="45" cy="38" r="1.5"/><circle cx="56" cy="40" r="1.5"/></g></svg>',
-salad:'<svg viewBox="0 0 100 100"><path d="M10 50 H90 Q86 86 50 88 Q14 86 10 50Z" fill="#5fd3b0" stroke="#3a1d0b" stroke-width="4"/><g stroke="#3a1d0b" stroke-width="2.5"><path d="M18 50 q10 -24 26 -4 q8 -20 22 -2 q10 -16 18 6Z" fill="#7cc26a"/><circle cx="40" cy="40" r="6" fill="#ff5a4a"/><circle cx="64" cy="42" r="5" fill="#ff5a4a"/><circle cx="52" cy="34" r="4" fill="#ffc93c"/></g></svg>'};
-const R=[{id:'turkey',t:'Roast turkey thigh with garlic herb butter',k:'Mains',cu:'American',c:'#f0997b',d:'One thigh feeds two. Butter under the skin, then into a hot oven.',time:'1 hr',lvl:'Easy',src:'From my own cookbook.',ing:['1 bone-in turkey thigh','Garlic herb butter: ½ cup (1 stick) unsalted butter, softened; 1 tsp lemon zest; ½ tsp kosher salt; 2 small garlic cloves, minced; 3 tbsp chopped parsley; 1½ tbsp chopped rosemary; ¼ tsp black pepper','Optional overnight dry salt: ~¾ tsp kosher salt','Turkey gravy, plus Everything But The Leftovers seasoning'],st:['Optional, night before: pat the thigh dry, salt it all over with the ~¾ tsp kosher salt, and leave it uncovered in the fridge overnight.','Mix the softened butter with the lemon zest, salt, garlic, parsley, rosemary, and pepper.','Pat the thigh dry. Rub the herb butter all over, working it under the skin as well as over it.','Roast skin-side up at 400°F for 45–55 minutes, until the thickest part reads 175°F.','Rest 10 minutes, then slice.','Serve with turkey gravy simmered with Everything But The Leftovers seasoning.']},
-{id:'potato',t:'Classic baked potatoes',k:'Sides',cu:'American',c:'#e8c48a',d:'Crisp salty skin, fluffy inside, and they share the oven with the turkey.',time:'1 hr 5 min',lvl:'Easy',src:'A simple classic method. Toppings are my suggestion.',ing:['2 large russet potatoes','1 tsp oil','1/4 tsp salt','Butter, sour cream and chives to top'],st:['Heat the oven to 400°F.','Scrub and dry the potatoes, then prick each a few times with a fork.','Rub with the oil and salt.','Bake right on the oven rack for about 1 hour, until a knife slides in easily.','Split open and add butter, sour cream and chives.']},
-{id:'soup',img:'images/french-onion-soup.jpg',t:'French onion soup',k:'Sides',cu:'French',c:'#c9a9ff',d:'Slow-browned onions under a lid of bubbly Gruyère toast.',time:'1 hr 30 min',lvl:'Medium',src:'Adapted from Once Upon a Chef, scaled to 2.',ing:['About 1 lb sweet onions, thinly sliced','1 1/2 tbsp butter and 1 tsp oil','1/4 tsp each salt and sugar, pinch of pepper','1/3 cup dry white wine','2 tsp flour','2 cups beef broth','Dash of Worcestershire, pinch of dried thyme, 1 bay leaf','1 tsp dry sherry','2 slices crusty baguette','About 3 oz Gruyère, grated, and 2 tbsp Parmesan'],st:['Melt the butter with the oil, add the onions, salt, sugar and pepper, and cook low and slow, stirring now and then, until deep brown. This takes the longest, so start it early.','Pour in the wine and scrape up the browned bits, then stir in the flour for a minute.','Add the broth, Worcestershire, thyme and bay leaf and simmer about 20 minutes. Stir in the sherry and remove the bay leaf.','Toast the baguette slices.','Ladle into broiler-safe bowls, top with toast and the cheeses, and broil until bubbly and browned.']},
-{id:'pannacotta',t:'Honey vanilla panna cotta',k:'Sweets',cu:'Italian',c:'#ffd6e4',d:'Ten minutes of work, then the fridge does the rest. Make it first.',time:'15 min + 3.5 hr chill',lvl:'Easy',src:'Amounts adapted from Once Upon a Chef, scaled to 2. Method is a standard one.',ing:['3/4 tsp powdered gelatin','1 tbsp cold water','2/3 cup heavy cream','1/3 cup whole milk','4 tsp honey and 2 tsp sugar','Pinch of salt','1/2 tsp vanilla','2 tsp rum or bourbon','Caramel and flaky salt to serve'],st:['Sprinkle the gelatin over the cold water and let it soften for 5 minutes.','Warm the cream, milk, honey, sugar and salt until steaming, but do not boil.','Take off the heat and whisk in the softened gelatin until fully dissolved.','Stir in the vanilla and rum, then pour into two small glasses or ramekins.','Chill at least 3.5 hours until set. Top with caramel and a pinch of flaky salt.']},
+turkey:dish(E(127,100,100,68,'#32150c',0,.22)+E(120,90,100,68,'#fffaf2')+E(120,90,84,54,'#f1e6d8')+leaf(48,112,-40,1.5)+leaf(58,122,-5,1.4,'#5a9a4a')+leaf(168,120,20,1.4)+leaf(160,128,55,1.1,'#5a9a4a')
++L('M160 72L194 48','#f3dfc4',11)+C(196,42,8,'#f3dfc4')+C(201,51,7,'#f3dfc4')
++P('M62 100C54 66 86 42 122 46C152 48 176 60 172 82C168 108 140 128 108 128C84 128 66 118 62 100Z','#a9531c')+P('M66 94C62 68 90 50 122 53C148 55 166 64 163 80C158 100 134 116 108 116C86 116 69 108 66 94Z','#cf7a2b')+P('M80 82C84 66 104 58 126 61C112 66 94 72 80 82Z','#f0b050')
++spread(16,38,(x,y,i)=>E(x,y,3.6,1.4,i%3?'#3f7d3a':'#ffe08a',i*50),114,86)),
+potato:dish(plate(80)+E(124,97,66,40,'#32150c',-14,.18)+E(120,90,66,40,'#8a5228',-14)+E(118,87,60,34,'#a96a37',-14)+P('M66 104C84 72 142 56 174 76C160 108 98 124 66 104Z','#fff0bd')+P('M76 102C96 82 140 68 166 78C146 96 104 110 76 102Z','#ffe08f')
++E(108,97,17,11,'#fff',-14)+`<g transform="rotate(-14 138 82)"><rect x="125" y="73" width="26" height="18" rx="4" fill="#f6b92c"/><rect x="125" y="73" width="26" height="13" rx="4" fill="#ffd75e"/></g>`+spread(18,34,(x,y,i)=>L(`M${x} ${90+(y-90)*.45}l5 -2`,'#3f7d3a',3,`transform="rotate(${i*40} ${x} ${90+(y-90)*.45})"`))),
+pannacotta:dish(plate(82)+P('M66 98C58 66 92 40 124 44C160 46 184 72 176 102C168 134 134 134 118 130C92 134 72 122 66 98Z','#b5611b')+C(123,94,45,'#32150c',.2)+C(120,89,45,'#fff8ea')+C(120,87,37,'#fffdf7')+P('M94 80C98 62 132 58 146 74C156 88 142 96 134 92C128 104 112 108 108 96C98 98 90 92 94 80Z','#c9762a')+P('M102 78C108 68 126 66 136 74C124 72 112 74 102 78Z','#f0b050')+spread(11,20,(x,y,i)=>`<rect x="${x}" y="${y}" width="3.6" height="3.6" fill="#fff" transform="rotate(${i*33} ${x} ${y})"/>`,120,82)),
+pizza:dish(C(127,100,84,'#32150c',.22)+C(120,90,84,'#c67a30')+C(119,88,81,'#e9ab58')+C(120,90,68,'#b8301b')+C(120,90,64,'#d8432a')+spread(11,54,(x,y,i)=>P(`M${x-15} ${y}q1 -13 13 -10q14 -5 17 7q4 12 -9 12q-9 7 -15 0q-8 0 -6 -9z`,'#fff3dc',`transform="rotate(${i*53} ${x} ${y})"`)+E(x+4,y+2,4,2.6,'#d9963f',i*40,.75))+spread(9,80,(x,y,i)=>i>4?E(x,y,5,3,'#7c3d14',i*50,.6):'')+leaf(96,66,20,1.3)+leaf(142,78,75,1.2,'#5a9a4a')+leaf(100,116,-30,1.3)+leaf(142,116,10,1.2)+L('M120 6V174M47 48L193 132M193 48L47 132','#8c2413',2)),
+pudding:dish(C(127,99,80,'#32150c',.22)+C(120,90,80,'#2f6f73')+C(119,88,76,'#4a9296')+C(120,90,64,'#f4e3c0')+C(121,91,61,'#fff4da')+spread(70,56,(x,y,i)=>E(x,y,4.4,2,i%2?'#fffdf6':'#ead2a4',i*47))+spread(46,30,(x,y,i)=>C(x,y,1+i%3*.5,'#9a4a1c',.8),110,82)+L('M150 108L222 158','#32150c',9,'opacity=".18"')+L('M150 102L222 150','#e9e4dc',8)+E(146,100,20,13,'#e9e4dc',34)+E(145,99,15,9,'#fff4da',34)),
+bread:dish(`<rect x="27" y="25" width="200" height="146" rx="18" fill="#32150c" opacity=".2"/><rect x="20" y="16" width="200" height="146" rx="18" fill="#b9793f"/>`+L('M34 48H206M34 82H206M34 118H206M34 142H206','#a5682f',2)+C(127,98,64,'#32150c',.28)+C(120,89,64,'#9c5420')+C(119,87,59,'#c9803a')+C(116,83,48,'#dc9a4c')
++P('M120 36Q132 62 126 89Q132 116 120 142Q108 116 114 89Q108 62 120 36Z','#8a4516')+P('M120 44Q127 66 123 89Q127 112 120 134Q113 112 117 89Q113 66 120 44Z','#fbe3b2')
++P('M67 89Q93 77 120 83Q147 77 173 89Q147 101 120 95Q93 101 67 89Z','#8a4516')+P('M75 89Q97 82 120 86Q143 82 165 89Q143 96 120 92Q97 96 75 89Z','#fbe3b2')
++spread(60,54,(x,y,i)=>C(x,y,i%3?1:1.7,'#fff',.7),118,87)),
+salad:dish(C(127,99,82,'#32150c',.22)+C(120,90,82,'#fffaf2')+C(120,90,72,'#dccbb6')+spread(26,58,(x,y,i)=>leaf(x-14,y,i*61,1.7,['#4f8f3c','#83b84e','#a9cf66','#3f7d3a'][i%4]))+[[88,64],[156,100],[104,128],[138,52]].map(([x,y])=>C(x,y,13,'#3f7d3a')+C(x,y,11,'#d8ecad')+C(x,y,5,'#b9d883')).join('')+[[120,86],[80,102],[164,72],[132,120],[108,46]].map(([x,y])=>C(x+1,y+2,10,'#32150c',.2)+C(x,y,10,'#d2301c')+C(x-3,y-3,3,'#ff8f75')).join('')+spread(12,54,(x,y,i)=>E(x,y,5,3,'#b5722f',i*70),122,92)),
+bulgogi:dish(C(127,99,82,'#32150c',.25)+C(120,90,82,'#26343a')+C(119,88,78,'#3b4d54')+C(120,90,68,'#fffaf0')+spread(60,62,(x,y,i)=>E(x,y,4,1.8,'#eadfcb',i*47))+spread(22,38,(x,y,i)=>P(`M${x-14} ${y}q8 -11 20 -6q12 3 8 10q-12 8 -28 -4z`,['#6d2f14','#8c4320','#a65a2b'][i%3],`transform="rotate(${i*55} ${x} ${y})"`),136,84)+spread(12,38,(x,y)=>C(x,y,4.6,'#5a9a4a')+C(x,y,2,'#d8ecad'),134,86)+spread(26,40,(x,y,i)=>E(x+3,y,2.2,1.2,'#fff3d0',i*60),136,84)+L('M16 44L116 10M22 56L122 20','#32150c',6,'opacity=".2"')+L('M14 38L114 4M20 50L120 14','#ffd75e',5))};
+// Outline of the real soup bowl in images/soup-bowl.jpg, used to cut it out of the photo.
+// Opening slider. Each slide: recipe id, giant word, background, text colour, word colour, then
+// floating bits as [drawing, left %, top %, size in vmin, tilt, drift]. Bigger drift looks closer.
+const rim='M438 28C407 30 356 37 324 45C293 53 274 62 248 75C221 88 190 104 165 123C141 142 119 167 100 191C82 216 65 243 53 269C42 295 34 323 31 348C27 374 29 397 32 421C36 446 43 473 52 496C61 519 73 539 88 559C102 580 121 598 139 619C158 640 178 668 198 686C217 703 239 712 258 724C276 735 291 745 308 753C325 761 342 765 361 771C380 776 401 783 421 786C442 789 462 792 486 790C510 788 541 785 567 775C593 766 620 749 642 734C663 720 680 706 697 689C714 671 731 651 745 630C760 610 771 588 784 567C796 547 809 529 818 507C828 486 834 463 839 438C845 412 849 381 849 357C850 332 848 313 844 292C839 270 833 248 823 229C813 209 800 190 784 172C768 153 748 133 728 117C708 101 687 88 663 75C639 63 609 51 583 44C558 36 535 33 510 31C486 28 469 25 438 28Z';
+const bowl=dish(`<clipPath id="bowlclip"><path d="${rim}"/></clipPath><g transform="translate(18 -5) scale(.232)"><path d="${rim}" fill="#32150c" opacity=".3" transform="translate(34 44)"/><image href="images/soup-bowl.jpg" width="880" height="820" clip-path="url(#bowlclip)"/></g>`);
+const bit=s=>`<svg viewBox="0 0 60 60" aria-hidden="true">${s}</svg>`,ring=(r,c,w)=>`<circle cx="30" cy="30" r="${r}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+const B={
+leaf:bit(P('M4 34C10 10 36 4 56 12C54 36 30 54 4 34Z','#3f7d3a')+P('M4 34C20 34 40 26 56 12C54 36 30 54 4 34Z','#2f6330')+L('M6 34C22 32 40 24 54 13','#a9cf66',1.5)),
+lettuce:bit(P('M6 40Q0 28 12 24Q12 10 26 12Q36 0 46 10Q60 14 54 28Q60 42 44 46Q34 60 22 50Q8 54 6 40Z','#83b84e')+P('M12 40Q24 18 46 18Q44 38 24 46Z','#a9cf66')+L('M10 44Q26 30 46 18','#e4f2c4',2.5)),
+tomato:bit(C(30,31,25,'#a81f10')+C(29,29,24,'#dd3a24')+E(20,19,7,4,'#ff9a83',-35)+P('M30 14l3 7 8-3-5 7 6 5-8 0-3 8-4-7-8 2 5-6-6-5 8-1z','#3f7d3a')),
+onion:bit(C(30,30,27,'#8c3f77')+C(30,30,24,'#f7e9f1')+ring(18,'#c98ab5',2)+ring(12,'#c98ab5',2)+ring(6,'#c98ab5',2)),
+cheese:bit(P('M4 38L40 10Q56 18 56 34L56 46L4 52Z','#e9ac2b')+P('M4 38L40 10Q56 18 56 34Z','#ffe08a')+E(20,46,5,3,'#c98a17')+E(40,42,6,3.5,'#c98a17')+E(36,24,5,3,'#e9b93f')),
+mozz:bit(C(31,32,24,'#d9c8a8')+C(29,29,24,'#fff8ea')+E(21,20,8,5,'#fff',-30)),
+drop:bit(P('M30 4C40 20 50 28 50 39A20 19 0 0 1 10 39C10 28 20 20 30 4Z','#b5611b')+P('M29 10C36 22 45 30 45 38A16 16 0 0 1 14 40C14 30 24 22 29 10Z','#dc8a2e')+E(23,38,4,8,'#ffd58a',15)),
+salt:bit(P('M12 20L34 12L50 24L28 34Z','#fff')+P('M12 20L28 34L28 52L12 38Z','#f3dcd6')+P('M50 24L28 34L28 52L50 42Z','#e2bdb5')),
+cuke:bit(C(30,30,27,'#3f7d3a')+C(30,30,23,'#d8ecad')+C(30,30,13,'#c3e08e')+[0,60,120,180,240,300].map(a=>`<ellipse cx="30" cy="22" rx="2" ry="4" fill="#fffbe0" transform="rotate(${a} 30 30)"/>`).join('')),
+nut:bit(P('M30 4C46 14 50 34 40 50Q30 60 20 50C10 34 14 14 30 4Z','#8a4a1c')+P('M29 8C40 18 42 34 35 48Q28 54 22 46C15 32 18 16 29 8Z','#bd7434')),
+scallion:bit(C(30,30,26,'#3f8a3f')+C(30,30,20,'#a9d47a')+C(30,30,14,'#eaf6cf')+C(30,30,8,'#7db552')),
+garlic:bit(P('M32 2Q34 14 46 26Q58 42 42 54Q26 62 14 48Q6 32 24 18Q30 12 32 2Z','#e5d3c4')+P('M32 6Q32 18 42 28Q52 42 38 52Q24 56 16 44Q12 32 26 20Q31 14 32 6Z','#fffaf2')+L('M31 14Q24 30 28 50','#e0c6d2',2))};
+const S=[
+['soup','Soup','#7a3b16','#ffffff','#f8cc4e',[['onion',13,38,15,-10,'70vw'],['leaf',87,31,15,20,'80vw'],['cheese',25,72,9,-15,'60vw'],['onion',77,61,8,0,'55vw'],['cheese',99,68,24,-20,'110vw']]],
+['pizza','Pizza','#1f6468','#ffffff','#fbe6bd',[['leaf',15,32,14,-20,'70vw'],['tomato',86,34,15,15,'80vw'],['mozz',27,68,9,0,'60vw'],['leaf',77,61,9,60,'55vw'],['tomato',1,70,24,-15,'110vw']]],
+['pannacotta','Honey','#f4a6a0','#32150c','#fff7ea',[['drop',14,40,13,-15,'70vw'],['salt',86,36,11,10,'80vw'],['salt',27,70,7,-20,'60vw'],['drop',77,61,7,20,'55vw'],['drop',100,64,24,15,'110vw']]],
+['salad','Crunch','#f2a33a','#32150c','#fffaf0',[['cuke',12,40,15,0,'70vw'],['tomato',88,34,13,20,'80vw'],['nut',27,72,8,40,'60vw'],['nut',77,61,7,-30,'55vw'],['lettuce',0,68,26,20,'110vw']]],
+['bulgogi','Bulgogi','#b92b1a','#ffffff','#ffd75e',[['scallion',12,40,12,0,'70vw'],['garlic',88,36,14,20,'80vw'],['scallion',27,74,7,0,'60vw'],['scallion',77,61,8,0,'55vw'],['garlic',100,68,24,-25,'110vw']]]];
+const R=[{id:'turkey',t:'Roast turkey thigh with garlic herb butter',k:'Mains',cu:'American',c:'#f2a33a',d:'One thigh feeds two. Butter under the skin, then into a hot oven.',time:'1 hr',lvl:'Easy',src:'From my own cookbook.',ing:['1 bone-in turkey thigh','Garlic herb butter: ½ cup (1 stick) unsalted butter, softened; 1 tsp lemon zest; ½ tsp kosher salt; 2 small garlic cloves, minced; 3 tbsp chopped parsley; 1½ tbsp chopped rosemary; ¼ tsp black pepper','Optional overnight dry salt: ~¾ tsp kosher salt','Turkey gravy, plus Everything But The Leftovers seasoning'],st:['Optional, night before: pat the thigh dry, salt it all over with the ~¾ tsp kosher salt, and leave it uncovered in the fridge overnight.','Mix the softened butter with the lemon zest, salt, garlic, parsley, rosemary, and pepper.','Pat the thigh dry. Rub the herb butter all over, working it under the skin as well as over it.','Roast skin-side up at 400°F for 45–55 minutes, until the thickest part reads 175°F.','Rest 10 minutes, then slice.','Serve with turkey gravy simmered with Everything But The Leftovers seasoning.']},
+{id:'potato',t:'Classic baked potatoes',k:'Sides',cu:'American',c:'#c22f1c',d:'Crisp salty skin, fluffy inside, and they share the oven with the turkey.',time:'1 hr 5 min',lvl:'Easy',src:'A simple classic method. Toppings are my suggestion.',ing:['2 large russet potatoes','1 tsp oil','1/4 tsp salt','Butter, sour cream and chives to top'],st:['Heat the oven to 400°F.','Scrub and dry the potatoes, then prick each a few times with a fork.','Rub with the oil and salt.','Bake right on the oven rack for about 1 hour, until a knife slides in easily.','Split open and add butter, sour cream and chives.']},
+{id:'soup',img:'images/french-onion-soup.jpg',t:'French onion soup',k:'Sides',cu:'French',c:'#4b2d10',d:'Slow-browned onions under a lid of bubbly Gruyère toast.',time:'1 hr 30 min',lvl:'Medium',src:'Adapted from Once Upon a Chef, scaled to 2.',ing:['About 1 lb sweet onions, thinly sliced','1 1/2 tbsp butter and 1 tsp oil','1/4 tsp each salt and sugar, pinch of pepper','1/3 cup dry white wine','2 tsp flour','2 cups beef broth','Dash of Worcestershire, pinch of dried thyme, 1 bay leaf','1 tsp dry sherry','2 slices crusty baguette','About 3 oz Gruyère, grated, and 2 tbsp Parmesan'],st:['Melt the butter with the oil, add the onions, salt, sugar and pepper, and cook low and slow, stirring now and then, until deep brown. This takes the longest, so start it early.','Pour in the wine and scrape up the browned bits, then stir in the flour for a minute.','Add the broth, Worcestershire, thyme and bay leaf and simmer about 20 minutes. Stir in the sherry and remove the bay leaf.','Toast the baguette slices.','Ladle into broiler-safe bowls, top with toast and the cheeses, and broil until bubbly and browned.']},
+{id:'pork',img:'images/pork-tenderloin-potatoes.jpg',t:'Garlic herb pork tenderloin with skillet potatoes',k:'Mains',cu:'American',c:'#4b2d10',d:'Dinner from one cast-iron pan. The potatoes get a head start, then the pork joins them.',time:'1 hr',lvl:'Easy',ing:['1 pork tenderloin, about 1 lb','1 lb small potatoes (red, gold and purple), halved or quartered','2 tbsp olive oil','3/4 tsp kosher salt and 1/2 tsp black pepper','4 garlic cloves, chopped','1 tbsp chopped fresh rosemary or thyme','1 tbsp butter'],st:['Heat the oven to 425°F. Pat the pork dry and season it with 1/2 tsp of the salt and the pepper.','Heat 1 tbsp of the oil in a cast-iron skillet and brown the pork on all sides, about 5 minutes. Move it to a plate.','Toss the potatoes in the same skillet with the rest of the oil and salt. Roast for 15 minutes.','Mix the garlic, herbs and butter and spread over the pork. Set the pork on the potatoes.','Roast 15 to 20 minutes more, until the thickest part of the pork reads 145°F and the potatoes are tender.','Rest the pork 5 minutes, slice, and spoon the pan juices over everything.']},
+{id:'meatpizza',img:'images/sausage-pepperoni-pizza.jpg',t:'Sausage and pepperoni pizza',k:'Mains',cu:'Italian-American',c:'#c22f1c',d:'Loaded, cheesy and a little messy. Store-bought dough is fine.',time:'45 min',lvl:'Medium',ing:['1 ball pizza dough (about 250 g)','4 oz Italian sausage, casing removed','1/3 cup pizza sauce','1 cup shredded low-moisture mozzarella (about 4 oz)','About 10 slices pepperoni','1 tbsp olive oil'],st:['Heat the oven to 475°F with a tray or stone inside for 30 minutes.','Crumble the sausage into a pan and cook over medium heat until no pink is left. Drain off the fat.','Stretch the dough into a 10 inch round on parchment and brush the edge with the oil.','Spread the sauce, then add the mozzarella, sausage and pepperoni.','Slide onto the hot tray and bake 12 to 15 minutes, until the crust is golden and the cheese is bubbling.','Rest 3 minutes before slicing.']},
+{id:'primerib',img:'images/prime-rib.jpg',t:'Garlic rosemary prime rib',k:'Mains',cu:'American',c:'#4b2d10',sv:'Serves 6 to 8',d:'The one for a crowd. Salt it the night before, then let the oven do the work.',time:'About 4 hr + overnight salt',lvl:'Medium',ing:['1 bone-in prime rib roast, about 7 lb','About 1 tbsp kosher salt','2 tsp black pepper','6 garlic cloves, chopped','2 tbsp chopped fresh rosemary','2 tbsp olive oil','3 carrots and 3 celery stalks, in chunks','1 bunch broccolini'],st:['The night before: salt the roast all over and leave it uncovered in the fridge.','Take the roast out 1 hour before cooking. Heat the oven to 450°F.','Rub the roast with the pepper, garlic, rosemary and half the oil. Set it on a rack over a sheet pan with the carrots and celery underneath.','Roast 20 minutes, then lower the oven to 325°F.','Keep roasting about 13 to 15 minutes per pound, and start checking early. For medium-rare, take it out when the center reads 120 to 125°F. It keeps cooking as it rests. (The USDA recommends 145°F.)','For the last 20 minutes, toss the broccolini in the rest of the oil and add it to the pan.','Rest the roast 30 minutes before carving.']},
+{id:'pannacotta',t:'Honey vanilla panna cotta',k:'Sweets',cu:'Italian',c:'#f4a6a0',d:'Ten minutes of work, then the fridge does the rest. Make it first.',time:'15 min + 3.5 hr chill',lvl:'Easy',src:'Amounts adapted from Once Upon a Chef, scaled to 2. Method is a standard one.',ing:['3/4 tsp powdered gelatin','1 tbsp cold water','2/3 cup heavy cream','1/3 cup whole milk','4 tsp honey and 2 tsp sugar','Pinch of salt','1/2 tsp vanilla','2 tsp rum or bourbon','Caramel and flaky salt to serve'],st:['Sprinkle the gelatin over the cold water and let it soften for 5 minutes.','Warm the cream, milk, honey, sugar and salt until steaming, but do not boil.','Take off the heat and whisk in the softened gelatin until fully dissolved.','Stir in the vanilla and rum, then pour into two small glasses or ramekins.','Chill at least 3.5 hours until set. Top with caramel and a pinch of flaky salt.']},
 
-{id:'pizza',t:'Weekend margherita pizza',k:'Mains',cu:'Italian',c:'#ff7a59',d:'Crispy home-oven crust with bubbly mozzarella and basil. Store-bought dough is fine.',time:'45 min',lvl:'Medium',ing:['1 ball pizza dough (about 250 g)','1/3 cup crushed tomatoes','Pinch of salt and dried oregano','4 oz fresh mozzarella, torn','Handful of basil leaves','1 tbsp olive oil'],st:['Heat the oven to its highest setting with a tray or stone inside for 30 minutes.','Stretch the dough into a 10 inch round on floured parchment.','Spread the tomatoes, season, and dot with mozzarella.','Slide onto the hot tray and bake 8 to 10 minutes until blistered.','Finish with basil and a drizzle of olive oil.']},
-{id:'pudding',t:'Creamy rice pudding',k:'Sweets',cu:'Comfort classic',c:'#b9a6ff',d:'Slow-stirred, vanilla-scented and cozy on a cold night.',time:'35 min',lvl:'Easy',ing:['1/4 cup short-grain rice','2 cups whole milk','2 tbsp sugar','Pinch of salt','1/2 tsp vanilla','Cinnamon to finish'],st:['Combine rice, milk, sugar and salt in a small pot.','Bring to a gentle simmer, then lower the heat.','Stir often for 25 to 30 minutes until thick and creamy.','Stir in the vanilla off the heat.','Serve warm or chilled with a dusting of cinnamon.']},
-{id:'bread',t:'Easy no-knead loaf',k:'Bakes',cu:'Rustic bread',c:'#ffc93c',d:'A crackly loaf that mostly makes itself. About 15 minutes of actual work.',time:'3 hr',lvl:'Medium',ing:['1 1/2 cups bread flour','3/4 tsp salt','1/4 tsp instant yeast','2/3 cup warm water'],st:['Mix everything into a shaggy dough in a big bowl.','Cover and rest until doubled, about 2 hours or overnight in the fridge.','Fold into a ball on a floured counter and rest 30 minutes.','Bake in a preheated covered pot at 450°F for 20 minutes.','Uncover and bake 10 to 15 minutes more until deep golden.']},
-{id:'salad',t:'Big crunchy salad',k:'Fresh',cu:'Californian',c:'#5fd3b0',d:'Loud, crunchy and bright with a quick honey mustard dressing.',time:'15 min',lvl:'Easy',ing:['1 small head romaine','1 cucumber','1 cup cherry tomatoes','1/4 cup toasted nuts','2 tbsp olive oil','1 tsp honey and 1 tsp mustard','1 tbsp lemon juice'],st:['Chop the lettuce, cucumber and tomatoes into a big bowl.','Shake the oil, honey, mustard, lemon and salt in a jar.','Toss with the dressing right before eating.','Scatter the nuts on top.']},
-{id:'bulgogi',t:'Beef bulgogi rice bowls',k:'Mains',cu:'Korean',c:'#ffb38a',d:'Sweet, garlicky beef over rice. Marinate in the morning, cook in 10 minutes.',time:'30 min + marinate',lvl:'Medium',ing:['3/4 lb thinly sliced ribeye or sirloin','3 tbsp soy sauce','1 tbsp brown sugar','1 tbsp sesame oil','3 garlic cloves, grated','1 tsp grated ginger','1/2 grated pear or apple','Cooked rice, scallions and sesame seeds'],st:['Mix soy sauce, sugar, sesame oil, garlic, ginger and pear in a bowl.','Add the beef, toss, and marinate at least 1 hour in the fridge.','Heat a large pan until very hot and cook the beef in two batches, 2 to 3 minutes each.','Pile over rice and top with scallions and sesame seeds.']}];
+{id:'pizza',t:'Weekend margherita pizza',k:'Mains',cu:'Italian',c:'#2f6f73',d:'Crispy home-oven crust with bubbly mozzarella and basil. Store-bought dough is fine.',time:'45 min',lvl:'Medium',ing:['1 ball pizza dough (about 250 g)','1/3 cup crushed tomatoes','Pinch of salt and dried oregano','4 oz fresh mozzarella, torn','Handful of basil leaves','1 tbsp olive oil'],st:['Heat the oven to its highest setting with a tray or stone inside for 30 minutes.','Stretch the dough into a 10 inch round on floured parchment.','Spread the tomatoes, season, and dot with mozzarella.','Slide onto the hot tray and bake 8 to 10 minutes until blistered.','Finish with basil and a drizzle of olive oil.']},
+{id:'pudding',t:'Creamy rice pudding',k:'Sweets',cu:'Comfort classic',c:'#f8cc4e',d:'Slow-stirred, vanilla-scented and cozy on a cold night.',time:'35 min',lvl:'Easy',ing:['1/4 cup short-grain rice','2 cups whole milk','2 tbsp sugar','Pinch of salt','1/2 tsp vanilla','Cinnamon to finish'],st:['Combine rice, milk, sugar and salt in a small pot.','Bring to a gentle simmer, then lower the heat.','Stir often for 25 to 30 minutes until thick and creamy.','Stir in the vanilla off the heat.','Serve warm or chilled with a dusting of cinnamon.']},
+{id:'bread',t:'Easy no-knead loaf',k:'Bakes',cu:'Rustic bread',c:'#f2d9b8',d:'A crackly loaf that mostly makes itself. About 15 minutes of actual work.',time:'3 hr',lvl:'Medium',ing:['1 1/2 cups bread flour','3/4 tsp salt','1/4 tsp instant yeast','2/3 cup warm water'],st:['Mix everything into a shaggy dough in a big bowl.','Cover and rest until doubled, about 2 hours or overnight in the fridge.','Fold into a ball on a floured counter and rest 30 minutes.','Bake in a preheated covered pot at 450°F for 20 minutes.','Uncover and bake 10 to 15 minutes more until deep golden.']},
+{id:'salad',t:'Big crunchy salad',k:'Fresh',cu:'Californian',c:'#f2a33a',d:'Loud, crunchy and bright with a quick honey mustard dressing.',time:'15 min',lvl:'Easy',ing:['1 small head romaine','1 cucumber','1 cup cherry tomatoes','1/4 cup toasted nuts','2 tbsp olive oil','1 tsp honey and 1 tsp mustard','1 tbsp lemon juice'],st:['Chop the lettuce, cucumber and tomatoes into a big bowl.','Shake the oil, honey, mustard, lemon and salt in a jar.','Toss with the dressing right before eating.','Scatter the nuts on top.']},
+{id:'bulgogi',t:'Beef bulgogi rice bowls',k:'Mains',cu:'Korean',c:'#e8583a',d:'Sweet, garlicky beef over rice. Marinate in the morning, cook in 10 minutes.',time:'30 min + marinate',lvl:'Medium',ing:['3/4 lb thinly sliced ribeye or sirloin','3 tbsp soy sauce','1 tbsp brown sugar','1 tbsp sesame oil','3 garlic cloves, grated','1 tsp grated ginger','1/2 grated pear or apple','Cooked rice, scallions and sesame seeds'],st:['Mix soy sauce, sugar, sesame oil, garlic, ginger and pear in a bowl.','Add the beef, toss, and marinate at least 1 hour in the fridge.','Heat a large pan until very hot and cook the beef in two batches, 2 to 3 minutes each.','Pile over rice and top with scallions and sesame seeds.']}];
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pic=r=>r.img?`<img class="photo" src="${esc(r.img)}" alt="">`:art[r.id];
+const pic=r=>r.img?`<img src="${esc(r.img)}" alt="">`:art[r.id];
 const cats=['All','Easy','Medium'];let cat='All';
 $('count').textContent=R.length;
-function chips(){$('chips').innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join(' ')}
+function chips(){$('chips').innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}
+function meta(r,more=[]){return `<span class="lvl">${esc(r.lvl)}</span>`+[r.time,r.cu,...more].map(m=>`<span>${esc(m)}</span>`).join('')}
 function draw(){const q=$('q').value.trim().toLowerCase();const list=R.filter(r=>(cat==='All'||r.lvl===cat)&&(!q||(r.t+' '+r.d+' '+r.cu+' '+r.ing.join(' ')).toLowerCase().includes(q)));
-$('grid').innerHTML=list.length?list.map(r=>`<button class="card" data-id="${r.id}"><div class="pic" style="background:${r.c}">${pic(r)}</div><div class="body"><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p><div class="meta"><span>${esc(r.lvl)}</span><span>${esc(r.time)}</span><span>${esc(r.cu)}</span></div></div></button>`).join(''):'<p class="empty">No recipes match that yet.</p>'}
-function open(id){const r=R.find(x=>x.id===id);if(!r)return;$('dart').innerHTML=pic(r);$('dtitle').textContent=r.t;$('dmeta').innerHTML=[r.lvl,r.time,r.cu,'Serves 2'].map(m=>`<span>${esc(m)}</span>`).join('');$('ding').innerHTML=r.ing.map(i=>`<li>${esc(i)}</li>`).join('');$('dsteps').innerHTML=r.st.map(s=>`<li>${esc(s)}</li>`).join('');$('dsrc').textContent=r.src||'';$('dlg').showModal()}
-$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;chips();draw()});
+$('grid').innerHTML=list.length?list.map(r=>`<article class="card"><div class="pic" style="background:${r.c}">${pic(r)}</div><h3><button data-id="${r.id}">${esc(r.t)}</button></h3><p>${esc(r.d)}</p><div class="meta">${meta(r)}</div></article>`).join(''):'<p class="empty">No recipes match that yet.</p>'}
+function open(id){const r=R.find(x=>x.id===id);if(!r)return;$('dart').innerHTML=pic(r);$('dart').style.background=r.c;$('dtitle').textContent=r.t;$('dmeta').innerHTML=meta(r,[r.sv||'Serves 2']);$('ding').innerHTML=r.ing.map(i=>`<li>${esc(i)}</li>`).join('');$('dsteps').innerHTML=r.st.map(s=>`<li>${esc(s)}</li>`).join('');$('dsrc').textContent=r.src||'';$('dlg').showModal();$('dlg').scrollTop=0}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;chips();draw();$('chips').querySelector('[aria-pressed=true]').focus()});
 $('q').addEventListener('input',draw);
-$('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(c.dataset.id)});
+$('grid').addEventListener('click',e=>{const c=e.target.closest('[data-id]');if(c)open(c.dataset.id)});
+$('slides').innerHTML=S.map(([id,w,bg,,wc,bits])=>`<div class="slide" style="background:${bg}"><div class="word" style="color:${wc};--n:${w.length}">${w}</div>${bits.map(([k,x,y,z,a,f])=>`<div class="bit" style="left:${x}%;top:${y}%;--w:${z}vmin;--r:${a}deg;--far:${f}">${B[k]}</div>`).join('')}<div class="plate">${id==='soup'?bowl:art[id]}</div></div>`).join('');
+let at=-1,busy=false;
+function show(i,d){if(busy)return;i=(i+S.length)%S.length;const all=$('slides').children,was=all[at],now=all[i],r=R.find(x=>x.id===S[i][0]);
+for(const e of all)e.classList.remove('was','on','go');
+now.classList.add('on');
+if(was&&!matchMedia('(prefers-reduced-motion:reduce)').matches){was.classList.add('was');now.style.setProperty('--d',d);now.style.setProperty('--cl',d>0?'100%':'0%');now.style.setProperty('--cr',d>0?'0%':'100%');now.classList.add('go');busy=true;setTimeout(()=>busy=false,650)}
+at=i;const root=document.documentElement.style;root.setProperty('--slide',S[i][2]);root.setProperty('--on',S[i][3]);$('stitle').textContent=r.t;$('smeta').innerHTML=[r.lvl,r.time,r.cu].map(m=>`<span>${esc(m)}</span>`).join('')}
+$('prev').addEventListener('click',()=>show(at-1,-1));
+$('next').addEventListener('click',()=>show(at+1,1));
+$('sopen').addEventListener('click',()=>open(S[at][0]));
+$('top').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(at-1,-1);if(e.key==='ArrowRight')show(at+1,1)});
+let sx=null,swiped=false;
+$('slides').addEventListener('pointerdown',e=>{sx=e.clientX;swiped=false});
+addEventListener('pointerup',e=>{if(sx===null)return;const m=e.clientX-sx;sx=null;if(Math.abs(m)>40){swiped=true;show(at+(m<0?1:-1),m<0?1:-1)}});
+addEventListener('pointercancel',()=>sx=null);
+$('slides').addEventListener('click',()=>{if(!swiped)open(S[at][0])});
 $('dclose').addEventListener('click',()=>$('dlg').close());
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
-chips();draw();
+chips();draw();show(0,1);
 }
 </script>
 </body>
