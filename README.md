@@ -11,3 +11,5 @@ Recipes live in the `R` array in the `<script>` at the bottom of `index.html`. E
 This repository is the main copy of the site. Edit `index.html`, commit to `main`, and GitHub Pages republishes the site within a minute or two.
 
 The opening slider is the `S` array: one line per featured dish, with its recipe `id`, giant word, colours and floating ingredients (drawn in `B`).
+
+`christmas-eve/index.html` is a separate menu page, shared by link at `/yiming-eats/christmas-eve/`. The main page does not link to it.
