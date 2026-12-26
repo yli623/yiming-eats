@@ -16,6 +16,8 @@ The opening slider is the `S` array: one line per featured dish, with its recipe
 
 `menus/index.html` is the catalog of event menus, at `/yiming-eats/menus/`. Each event has its own page in its own folder, such as `christmas-eve/index.html`, and they all share `menus/menu.css`. To add an event, copy an existing event folder, name it for the event and year (`new-years-eve-2027`), change the text, and add a line to the catalog. Event pages have no photos. When a dish has a recipe on the main page, link its name to `../#recipe-` plus the recipe's `id`, such as `../#recipe-burrata`; that link opens the recipe. Keep existing folder names, because those links have been shared. The home page does not link to the catalog.
 
+On the day of an event, the home page can carry a banner: the `<a class="tonight">` line right after `<body>`. Point it at the event page, and delete that one line when the event is over.
+
 Every recipe popup has an icon next to the close button that opens the recipe in a new window. It goes to `/yiming-eats/?recipe=` plus the recipe's `id`, which shows that recipe as a page of its own. New recipes get this automatically.
 
 Besides the home page, `index.html` has two more screens, both filled from `R`, so new recipes appear in them automatically. Recipes (`#browse`, or `#browse-` plus an `id`) shows the list beside the chosen recipe. Cook (`#cook-` plus an `id`) shows large steps beside an ingredient checklist. The current step and checked ingredients are kept until the page is closed or reloaded.
