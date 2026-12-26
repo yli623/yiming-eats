@@ -107,7 +107,7 @@ dialog::backdrop{background:rgba(35,14,8,.7)}
 .pop{position:absolute;top:14px;right:72px;z-index:3;width:46px;height:46px;border-radius:50%;background:#fff;color:#32150c;display:grid;place-items:center}
 .pop svg{width:20px;height:20px}
 /* A recipe opened in its own window (?recipe=id) */
-.solo .hero,.solo #recipes,.solo .about,.solo footer{display:none}
+:is(.solo,.app) :is(.hero,#recipes,.about,footer){display:none}
 .sheet{max-width:1100px;margin:32px auto 48px;padding:0 max(2vw,16px)}
 .sheet .dhead{border-radius:28px;overflow:hidden}
 .sheet .dbody{padding-right:36px}
@@ -127,6 +127,53 @@ dialog::backdrop{background:rgba(35,14,8,.7)}
 .dbody ol img{display:block;width:100%;height:auto;margin-top:12px;border-radius:14px}
 .dbody .note{margin-top:20px}.dbody .note:empty{display:none}
 
+.cook{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none;white-space:nowrap}
+.cook:hover{text-decoration:underline;text-underline-offset:4px}
+.dhead .cook{margin-top:20px}
+.links [aria-current]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+
+/* Recipes (#browse) and Cook (#cook) screens: two panes that scroll on their own */
+.view{display:none}
+.app{--surface:light-dark(#f8efe6,#1c110d);--pane:light-dark(#ffffff,#2a1a14);--pick:light-dark(#f8cc4e,#5c3a14);--pickink:light-dark(#32150c,#ffe2a0)}
+.app body{height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--surface)}
+.app[data-view=browse] #browser,.app[data-view=cook] #cooker{flex:1;min-height:0;width:100%;max-width:1500px;margin:0 auto;padding:24px;display:grid;gap:24px;grid-template-rows:minmax(0,1fr)}
+#browser{grid-template-columns:clamp(300px,30vw,380px) minmax(0,1fr)}
+#cooker{grid-template-columns:minmax(0,1fr) clamp(280px,30vw,380px)}
+.pane{background:var(--pane);border-radius:28px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--soft) transparent}
+.pane h2{font-size:clamp(28px,3vw,42px)}.pane .meta{margin-top:8px}
+.head{position:sticky;top:0;z-index:1;background:var(--pane);padding:18px 16px 12px}
+.head input{width:100%;height:48px;border:0;border-radius:24px;background:var(--surface);color:var(--ink);padding:0 20px;font:16px Figtree,system-ui,sans-serif}
+.head input::placeholder{color:var(--soft);opacity:1}
+.sel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.sel select{width:100%;height:44px;border:1px solid var(--rule);border-radius:12px;background:var(--pane);color:var(--ink);padding:0 6px;font:600 15px Figtree,system-ui,sans-serif}
+.list{list-style:none;margin:0;padding:0 8px 12px}
+.list a{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;padding:8px;border-radius:18px;text-decoration:none;scroll-margin:140px 0 12px}
+.list a:hover{background:var(--surface)}
+.list .pic{aspect-ratio:auto;height:60px;border-radius:12px}
+.list b{display:block;line-height:1.25}.list .meta{margin-top:2px;font-size:14px;font-weight:600;color:var(--soft);gap:0 12px}.list .meta .lvl{color:inherit}
+.list [aria-current]{background:var(--pick)!important;color:var(--pickink)}.list [aria-current] .meta{color:inherit}
+.list .empty{padding:12px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}.back:hover{text-decoration:underline;text-underline-offset:4px}
+.detail>.back{display:none;padding:0 20px}
+.detail .shot{height:clamp(200px,36vh,360px);aspect-ratio:auto;border-radius:0}
+.lead{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end;justify-content:space-between;padding:30px 36px 0}.lead>div{flex:1 1 280px}
+.pane .dbody{padding-right:36px}
+.steps{padding:20px 32px 36px}.steps>:not(ol){margin-left:20px}
+.steps ol{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:6px;counter-reset:s}
+.steps li{counter-increment:s}
+.steps button{width:100%;border:0;border-radius:20px;background:none;color:inherit;text-align:left;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr);padding:16px 20px;font:19px/1.5 Figtree,system-ui,sans-serif}
+.steps button::before{content:counter(s);font:400 28px/1.1 var(--display);color:var(--red)}
+.steps button:hover{background:var(--surface)}
+.steps [aria-current]{background:var(--pick)!important;color:var(--pickink);font-size:22px}.steps [aria-current]::before{color:inherit}
+.steps img{display:block;width:min(100%,460px);height:auto;border-radius:14px;margin-top:14px}
+.needs{padding:26px 24px}
+.needs summary{font:400 25px/1.1 var(--display);cursor:pointer;margin-bottom:8px}
+.needs label{display:flex;gap:14px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--rule);cursor:pointer}
+.needs input{flex:none;width:20px;height:20px;margin:3px 0 0;accent-color:var(--red)}
+.needs input:checked+span{text-decoration:line-through;color:var(--soft)}
+.pick{grid-column:1/-1;display:grid;place-content:center;justify-items:center;gap:20px;text-align:center;padding:32px}.pick p{margin:0;max-width:36ch;color:var(--soft)}
+@media(max-width:1000px){.detail .dbody{grid-template-columns:minmax(0,1fr)}}
+
 @media(orientation:portrait) and (min-width:761px){.hero{max-height:860px}.plate{width:76vw;top:52%}}
 @media(max-width:760px){
 .about .wrap,.dhead,.dbody{grid-template-columns:minmax(0,1fr)}
@@ -140,6 +187,15 @@ h1{font-size:26px}.now{width:auto}.now h2{font-size:26px}.now .meta{margin:4px 0
 .close{float:none;top:0;width:100%;height:52px;margin:0;border-radius:0;padding:0 20px;justify-items:end;background:var(--hero);color:var(--heroink)}
 #dart{min-height:0;aspect-ratio:16/10}
 .pop{top:3px;right:52px;background:none;color:var(--heroink)}
+.links{gap:16px}.logo{font-size:23px;white-space:nowrap}
+.app[data-view=browse] #browser,.app[data-view=cook] #cooker{padding:0;gap:0;grid-template-columns:minmax(0,1fr)}
+.pane{border-radius:0}#browser:not(.open) .detail,#browser.open .listpane{display:none}.detail>.back{display:flex}
+.detail .shot{height:230px}.lead{padding:24px 20px 0}.pane .dbody{padding-right:20px}
+.app[data-view=cook] #cooker{display:flex;flex-direction:column;overflow:auto}#cooker .pane{flex:none;overflow:visible}
+#cooker .needs{order:-1;position:sticky;top:0;z-index:1;max-height:75%;overflow:auto;padding:0 20px;border-bottom:1px solid var(--rule)}.needs summary{margin:0;padding:14px 0;font-size:22px}
+#browser:not(.open) .list [aria-current]{background:none!important;color:inherit}#browser:not(.open) .list [aria-current] .meta{color:var(--soft)}
+.steps{padding:12px 8px 32px}.steps>:not(ol){margin-left:12px}.steps button{padding:14px 12px;grid-template-columns:36px minmax(0,1fr)}
+#cooker .pick{min-height:100%;padding:32px 20px}
 .sheet{margin:0;padding:0}.sheet .dhead{border-radius:0}.sheet .dbody{padding-right:20px}
 .dhead>div:last-child{padding:24px 20px}.dbody{padding:28px 20px;gap:32px}
 }
@@ -148,7 +204,7 @@ h1{font-size:26px}.now{width:auto}.now h2{font-size:26px}.now .meta{margin:4px 0
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a class="logo" href="#top">Yiming eats</a><div class="links"><a href="#recipes">Recipes</a><a href="#about">About</a></div></div></nav>
+<nav><div class="wrap"><a class="logo" href="#top">Yiming eats</a><div class="links"><a href="#browse">Recipes</a><a href="#cook">Cook</a><a href="#about">About</a></div></div></nav>
 
 <header class="hero" id="top" role="region" aria-roledescription="carousel" aria-label="Featured dishes">
 <div id="slides" aria-hidden="true"></div>
@@ -184,7 +240,10 @@ h1{font-size:26px}.now{width:auto}.now h2{font-size:26px}.now .meta{margin:4px 0
 
 <footer><div class="wrap">Cooked on weekends, for people with busy weeks</div></footer>
 
-<dialog id="dlg" aria-labelledby="dtitle"><button class="close" id="dclose" aria-label="Close recipe"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17"/></svg></button><a class="pop" id="dpop" target="_blank" rel="noopener" aria-label="Open in a new window" title="Open in a new window"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H4v12h12v-4M12 3h5v5M17 3l-8 8"/></svg></a><div class="dhead"><div id="dart"></div><div><h3 id="dtitle"></h3><div class="meta" id="dmeta"></div></div></div><div class="dbody"><div><h4>You'll need</h4><ul id="ding"></ul></div><div><h4>Steps</h4><ol id="dsteps"></ol><p class="note" id="dsrc"></p></div></div></dialog>
+<main class="view" id="browser" aria-label="Recipes"><div class="pane listpane"><div class="head"><input id="bq" type="search" placeholder="Search recipes" aria-label="Search recipes"><div class="sel" id="bsel"></div></div><ul class="list" id="blist"></ul></div><article class="pane detail" id="bdetail"></article></main>
+<main class="view" id="cooker" aria-label="Cook"></main>
+
+<dialog id="dlg" aria-labelledby="dtitle"><button class="close" id="dclose" aria-label="Close recipe"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17"/></svg></button><a class="pop" id="dpop" target="_blank" rel="noopener" aria-label="Open in a new window" title="Open in a new window"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H4v12h12v-4M12 3h5v5M17 3l-8 8"/></svg></a><div class="dhead"><div id="dart"></div><div><h3 id="dtitle"></h3><div class="meta" id="dmeta"></div><a class="cook" id="dcook">Start cooking</a></div></div><div class="dbody"><div><h4>You'll need</h4><ul id="ding"></ul></div><div><h4>Steps</h4><ol id="dsteps"></ol><p class="note" id="dsrc"></p></div></div></dialog>
 
 <script>
 {
@@ -265,13 +324,17 @@ const R=[{id:'turkey',img:'images/roast-turkey-thigh.jpg',t:'Roast turkey thigh 
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pic=r=>r.img?`<img src="${esc(r.img)}" alt="">`:art[r.id];
 const F={types:['All types','Appetizer','Entree','Side','Bread','Dessert'],cuisines:['All cuisines','American','Italian','French','Chinese','Korean'],levels:['All levels','Easy','Medium']},on={types:F.types[0],cuisines:F.cuisines[0],levels:F.levels[0]};
-const fits=(g,v)=>on[g]===F[g][0]||[].concat(v).includes(on[g]);
+const fits=(s,g,v)=>s[g]===F[g][0]||[].concat(v).includes(s[g]);
+const find=(q,s)=>{q=q.trim().toLowerCase();return R.filter(r=>fits(s,'types',r.k)&&fits(s,'cuisines',r.cf||r.cu)&&fits(s,'levels',r.lvl)&&(!q||(r.t+' '+r.k.join(' ')+' '+r.d+' '+r.cu+' '+r.ing.join(' ')).toLowerCase().includes(q)))};
+const needs=r=>r.ing.map(i=>`<li>${esc(i)}</li>`).join('');
+const shot=(r,i)=>{const p=r.ph&&r.ph[i];return p?`<img src="${esc(p[0])}" alt="${esc(p[1])}" width="1000" height="750">`:''};
+const how=r=>r.st.map((s,i)=>`<li><div>${esc(s)}${shot(r,i)}</div></li>`).join('');
 $('count').textContent=R.length;
 function chips(){for(const g in F)$(g).innerHTML=F[g].map(c=>`<button class="chip" aria-pressed="${c===on[g]}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}
 function meta(r,more=[]){return `<span class="lvl">${esc(r.lvl)}</span>`+[r.k.join(' or '),r.time,r.cu,...more].map(m=>`<span>${esc(m)}</span>`).join('')}
-function draw(){const q=$('q').value.trim().toLowerCase();const list=R.filter(r=>fits('types',r.k)&&fits('cuisines',r.cf||r.cu)&&fits('levels',r.lvl)&&(!q||(r.t+' '+r.k.join(' ')+' '+r.d+' '+r.cu+' '+r.ing.join(' ')).toLowerCase().includes(q)));
+function draw(){const list=find($('q').value,on);
 $('grid').innerHTML=list.length?list.map(r=>`<article class="card"><div class="pic" style="background:${r.c}">${pic(r)}</div><h3><button data-id="${r.id}">${esc(r.t)}</button></h3><p>${esc(r.d)}</p><div class="meta">${meta(r)}</div></article>`).join(''):'<p class="empty">No recipes match that yet.</p>'}
-function fill(r){$('dpop').href='?recipe='+r.id;$('dart').innerHTML=pic(r);$('dart').style.background=r.c;$('dtitle').textContent=r.t;$('dmeta').innerHTML=meta(r,[r.sv||'Serves 2']);$('ding').innerHTML=r.ing.map(i=>`<li>${esc(i)}</li>`).join('');$('dsteps').innerHTML=r.st.map((s,i)=>{const p=r.ph&&r.ph[i];return `<li><div>${esc(s)}${p?`<img src="${esc(p[0])}" alt="${esc(p[1])}" width="1000" height="750">`:''}</div></li>`}).join('');$('dsrc').textContent=r.src||''}
+function fill(r){$('dpop').href='?recipe='+r.id;$('dcook').href='#cook-'+r.id;$('dart').innerHTML=pic(r);$('dart').style.background=r.c;$('dtitle').textContent=r.t;$('dmeta').innerHTML=meta(r,[r.sv||'Serves 2']);$('ding').innerHTML=needs(r);$('dsteps').innerHTML=how(r);$('dsrc').textContent=r.src||''}
 function open(id){const r=R.find(x=>x.id===id);if(!r)return;fill(r);$('dlg').showModal();$('dlg').scrollTop=0}
 for(const g in F)$(g).addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;on[g]=b.dataset.c;chips();draw();$(g).querySelector('[aria-pressed=true]').focus()});
 $('q').addEventListener('input',draw);
@@ -298,11 +361,36 @@ chips();draw();show(0,1);
 function fromLink(){const m=location.hash.match(/^#recipe-(\w+)$/);if(!m||!R.some(r=>r.id===m[1]))return;const c=$('grid').querySelector(`[data-id="${m[1]}"]`);if(c)c.closest('.card').scrollIntoView({block:'center',behavior:'instant'});if($('dlg').open)$('dlg').close();open(m[1])}
 $('dlg').addEventListener('close',()=>{if(!$('dlg').open&&location.hash.startsWith('#recipe-'))history.replaceState(null,'',location.pathname+location.search)});
 // ?recipe=id shows one recipe as a page of its own; anything else is the normal site.
+// #browse and #cook are the two-pane screens, with an optional recipe: #browse-ribs, #cook-ribs.
+const root=document.documentElement,by=id=>R.find(r=>r.id===id),pick={types:F.types[0],cuisines:F.cuisines[0],levels:F.levels[0]},cooking={};
+let cur=null,shown=null,homeY=0,listY=0;
+$('bsel').innerHTML=[['types','Type'],['cuisines','Cuisine'],['levels','Level']].map(([g,n])=>`<select data-g="${g}" aria-label="${n}">${F[g].map((o,i)=>`<option value="${esc(o)}">${i?esc(o):n}</option>`).join('')}</select>`).join('');
+function blist(){const l=find($('bq').value,pick);
+$('blist').innerHTML=l.length?l.map(r=>`<li><a href="#browse-${r.id}"${r===shown?' aria-current="true"':''}><div class="pic" style="background:${r.c}">${pic(r)}</div><div><b>${esc(r.t)}</b><div class="meta"><span>${esc(r.lvl)}</span><span>${esc(r.time)}</span><span>${esc(r.cu)}</span></div></div></a></li>`).join(''):'<li class="empty">No recipes match that yet.</li>'}
+function browse(r){$('browser').classList.toggle('open',!!r);const next=r||cur||R[0];
+if(next!==shown){shown=next;$('bdetail').innerHTML=`<a class="back" href="#browse">&larr;&nbsp;All recipes</a><div class="pic shot" style="background:${next.c}">${pic(next)}</div><div class="lead"><div><h2>${esc(next.t)}</h2><div class="meta">${meta(next,[next.sv||'Serves 2'])}</div></div><a class="cook" href="#cook-${next.id}">Start cooking</a></div><div class="dbody"><div><h4>You'll need</h4><ul>${needs(next)}</ul></div><div><h4>Steps</h4><ol>${how(next)}</ol><p class="note">${esc(next.src||'')}</p></div></div>`}
+blist();$('bdetail').scrollTop=0;const p=document.querySelector('.listpane');p.scrollTop=listY;const c=$('blist').querySelector('[aria-current]');if(c&&p.offsetParent&&r)c.scrollIntoView({block:'nearest',behavior:'instant'})}
+function cook(r){if(!r){$('cooker').innerHTML='<div class="pane pick"><h2>What are you cooking?</h2><p>Pick a recipe and press Start cooking. Its steps and ingredients will show up here.</p><a class="cook" href="#browse">Choose a recipe</a></div>';return}
+const c=cooking[r.id]||(cooking[r.id]={step:0,got:new Set});
+$('cooker').innerHTML=`<article class="pane steps"><a class="back" href="#browse-${r.id}">&larr;&nbsp;Full recipe</a><h2>${esc(r.t)}</h2><div class="meta">${meta(r,[r.sv||'Serves 2'])}</div><ol>${r.st.map((s,i)=>`<li><button data-step="${i}"${i===c.step?' aria-current="step"':''}><span>${esc(s)}${shot(r,i)}</span></button></li>`).join('')}</ol></article><aside class="pane needs"><details${matchMedia('(max-width:760px)').matches?'':' open'}><summary>You'll need</summary>${r.ing.map((t,i)=>`<label><input type="checkbox" data-i="${i}"${c.got.has(i)?' checked':''}><span>${esc(t)}</span></label>`).join('')}</details></aside>`;$('cooker').scrollTop=0}
+function route(){const m=location.hash.match(/^#(browse|cook)(?:-(\w+))?$/),was=root.dataset.view;
+for(const a of document.querySelectorAll('.links a')){if(m&&a.hash==='#'+m[1])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+if(!m){if(!was)return fromLink();delete root.dataset.view;root.classList.remove('app');document.title='Yiming eats';
+const t=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView({behavior:'instant'});else scrollTo({top:homeY,behavior:'instant'});return fromLink()}
+if(!was)homeY=scrollY;if($('dlg').open)$('dlg').close();
+root.dataset.view=m[1];root.classList.add('app');const r=by(m[2]);if(r)cur=r;
+if(m[1]==='browse')browse(r);else cook(r||cur);
+const n=m[1]==='browse'?r:r||cur;document.title=(n?(m[1]==='cook'?'Cooking: ':'')+n.t:m[1]==='cook'?'Cook':'Recipes')+' | Yiming eats'}
+$('bq').addEventListener('input',blist);
+$('bsel').addEventListener('change',e=>{pick[e.target.dataset.g]=e.target.value;blist()});
+document.querySelector('.listpane').addEventListener('scroll',e=>{if(e.target.offsetParent)listY=e.target.scrollTop});
+$('cooker').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(!b)return;cooking[cur.id].step=+b.dataset.step;for(const x of $('cooker').querySelectorAll('[data-step]'))x.removeAttribute('aria-current');b.setAttribute('aria-current','step')});
+$('cooker').addEventListener('change',e=>{const g=cooking[cur.id].got,i=+e.target.dataset.i;e.target.checked?g.add(i):g.delete(i)});
 const solo=R.find(r=>r.id===new URLSearchParams(location.search).get('recipe'));
 if(solo){fill(solo);document.documentElement.classList.add('solo');document.title=solo.t+' | Yiming eats';
 const m=document.createElement('main');m.className='sheet';m.append(...$('dlg').querySelectorAll('.dhead,.dbody'));document.querySelector('nav').after(m);
-for(const a of document.querySelectorAll('nav a'))a.href='./'+a.getAttribute('href')}
-else{addEventListener('hashchange',fromLink);fromLink()}
+for(const a of [...document.querySelectorAll('nav a'),$('dcook')])a.href='./'+a.getAttribute('href')}
+else{addEventListener('hashchange',route);route()}
 }
 </script>
 </body>
