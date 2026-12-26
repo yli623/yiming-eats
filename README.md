@@ -19,3 +19,5 @@ The opening slider is the `S` array: one line per featured dish, with its recipe
 Every recipe popup has an icon next to the close button that opens the recipe in a new window. It goes to `/yiming-eats/?recipe=` plus the recipe's `id`, which shows that recipe as a page of its own. New recipes get this automatically.
 
 Besides the home page, `index.html` has two more screens, both filled from `R`, so new recipes appear in them automatically. Recipes (`#browse`, or `#browse-` plus an `id`) shows the list beside the chosen recipe. Cook (`#cook-` plus an `id`) shows large steps beside an ingredient checklist. The current step and checked ingredients are kept until the page is closed or reloaded.
+
+Set `wide:1` on a recipe to give it a double-width card in the full grid.
