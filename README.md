@@ -12,4 +12,6 @@ This repository is the main copy of the site. Edit `index.html`, commit to `main
 
 The opening slider is the `S` array: one line per featured dish, with its recipe `id`, giant word, colours and floating ingredients (drawn in `B`).
 
-`christmas-eve/index.html` is a separate menu page, shared by link at `/yiming-eats/christmas-eve/`. The main page links to it from the green strip at the top (`.tonight` in `index.html`); delete that line to remove the link, and change `116px` in `.hero` back to `68px`.
+## Event menus
+
+`menus/index.html` is the catalog of event menus, at `/yiming-eats/menus/`. Each event has its own page in its own folder, such as `christmas-eve/index.html`, and they all share `menus/menu.css`. To add an event, copy an existing event folder, name it for the event and year (`new-years-eve-2027`), change the text, and add a line to the catalog. Keep existing folder names, because those links have been shared. The home page does not link to the catalog.
