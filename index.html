@@ -275,6 +275,9 @@ $('slides').addEventListener('click',()=>{if(!swiped)open(S[at][0])});
 $('dclose').addEventListener('click',()=>$('dlg').close());
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 chips();draw();show(0,1);
+function fromLink(){const m=location.hash.match(/^#recipe-(\w+)$/);if(!m||!R.some(r=>r.id===m[1]))return;const c=$('grid').querySelector(`[data-id="${m[1]}"]`);if(c)c.closest('.card').scrollIntoView({block:'center',behavior:'instant'});if($('dlg').open)$('dlg').close();open(m[1])}
+$('dlg').addEventListener('close',()=>{if(!$('dlg').open&&location.hash.startsWith('#recipe-'))history.replaceState(null,'',location.pathname+location.search)});
+addEventListener('hashchange',fromLink);fromLink();
 }
 </script>
 </body>
