@@ -104,6 +104,13 @@ dialog{border:0;border-radius:28px;padding:0;width:min(940px,calc(100vw - 32px))
 dialog::backdrop{background:rgba(35,14,8,.7)}
 .close{position:sticky;top:14px;z-index:2;float:right;margin:14px 14px -60px 0;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:#fff;color:#32150c;cursor:pointer;display:grid;place-items:center}
 .close svg{width:18px;height:18px}
+.pop{position:absolute;top:14px;right:72px;z-index:3;width:46px;height:46px;border-radius:50%;background:#fff;color:#32150c;display:grid;place-items:center}
+.pop svg{width:20px;height:20px}
+/* A recipe opened in its own window (?recipe=id) */
+.solo .hero,.solo #recipes,.solo .about,.solo footer{display:none}
+.sheet{max-width:1100px;margin:32px auto 48px;padding:0 max(2vw,16px)}
+.sheet .dhead{border-radius:28px;overflow:hidden}
+.sheet .dbody{padding-right:36px}
 .dhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--hero);color:var(--heroink)}
 .dhead>div:last-child{padding:72px 36px 36px;align-self:end}
 .dhead h3{font-size:clamp(30px,4vw,42px)}
@@ -131,7 +138,10 @@ h1{font-size:26px}.now{width:auto}.now h2{font-size:26px}.now .meta{margin:4px 0
 .bit{width:calc(var(--w)*1.15)}
 .search{margin-left:0;width:100%}.search input{width:100%}
 .close{float:none;top:0;width:100%;height:52px;margin:0;border-radius:0;padding:0 20px;justify-items:end;background:var(--hero);color:var(--heroink)}
-#dart{min-height:0;aspect-ratio:16/10}.dhead>div:last-child{padding:24px 20px}.dbody{padding:28px 20px;gap:32px}
+#dart{min-height:0;aspect-ratio:16/10}
+.pop{top:3px;right:52px;background:none;color:var(--heroink)}
+.sheet{margin:0;padding:0}.sheet .dhead{border-radius:0}.sheet .dbody{padding-right:20px}
+.dhead>div:last-child{padding:24px 20px}.dbody{padding:28px 20px;gap:32px}
 }
 @media(max-width:480px){.about ul{grid-template-columns:minmax(0,1fr);gap:24px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.card:hover .pic>*{transform:none}.go,.go *{animation:none!important}}
@@ -174,7 +184,7 @@ h1{font-size:26px}.now{width:auto}.now h2{font-size:26px}.now .meta{margin:4px 0
 
 <footer><div class="wrap">Cooked on weekends, for people with busy weeks</div></footer>
 
-<dialog id="dlg" aria-labelledby="dtitle"><button class="close" id="dclose" aria-label="Close recipe"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17"/></svg></button><div class="dhead"><div id="dart"></div><div><h3 id="dtitle"></h3><div class="meta" id="dmeta"></div></div></div><div class="dbody"><div><h4>You'll need</h4><ul id="ding"></ul></div><div><h4>Steps</h4><ol id="dsteps"></ol><p class="note" id="dsrc"></p></div></div></dialog>
+<dialog id="dlg" aria-labelledby="dtitle"><button class="close" id="dclose" aria-label="Close recipe"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17"/></svg></button><a class="pop" id="dpop" target="_blank" rel="noopener" aria-label="Open in a new window" title="Open in a new window"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H4v12h12v-4M12 3h5v5M17 3l-8 8"/></svg></a><div class="dhead"><div id="dart"></div><div><h3 id="dtitle"></h3><div class="meta" id="dmeta"></div></div></div><div class="dbody"><div><h4>You'll need</h4><ul id="ding"></ul></div><div><h4>Steps</h4><ol id="dsteps"></ol><p class="note" id="dsrc"></p></div></div></dialog>
 
 <script>
 {
@@ -261,7 +271,8 @@ function chips(){for(const g in F)$(g).innerHTML=F[g].map(c=>`<button class="chi
 function meta(r,more=[]){return `<span class="lvl">${esc(r.lvl)}</span>`+[r.k.join(' or '),r.time,r.cu,...more].map(m=>`<span>${esc(m)}</span>`).join('')}
 function draw(){const q=$('q').value.trim().toLowerCase();const list=R.filter(r=>fits('types',r.k)&&fits('cuisines',r.cf||r.cu)&&fits('levels',r.lvl)&&(!q||(r.t+' '+r.k.join(' ')+' '+r.d+' '+r.cu+' '+r.ing.join(' ')).toLowerCase().includes(q)));
 $('grid').innerHTML=list.length?list.map(r=>`<article class="card"><div class="pic" style="background:${r.c}">${pic(r)}</div><h3><button data-id="${r.id}">${esc(r.t)}</button></h3><p>${esc(r.d)}</p><div class="meta">${meta(r)}</div></article>`).join(''):'<p class="empty">No recipes match that yet.</p>'}
-function open(id){const r=R.find(x=>x.id===id);if(!r)return;$('dart').innerHTML=pic(r);$('dart').style.background=r.c;$('dtitle').textContent=r.t;$('dmeta').innerHTML=meta(r,[r.sv||'Serves 2']);$('ding').innerHTML=r.ing.map(i=>`<li>${esc(i)}</li>`).join('');$('dsteps').innerHTML=r.st.map((s,i)=>{const p=r.ph&&r.ph[i];return `<li><div>${esc(s)}${p?`<img src="${esc(p[0])}" alt="${esc(p[1])}" width="1000" height="750">`:''}</div></li>`}).join('');$('dsrc').textContent=r.src||'';$('dlg').showModal();$('dlg').scrollTop=0}
+function fill(r){$('dpop').href='?recipe='+r.id;$('dart').innerHTML=pic(r);$('dart').style.background=r.c;$('dtitle').textContent=r.t;$('dmeta').innerHTML=meta(r,[r.sv||'Serves 2']);$('ding').innerHTML=r.ing.map(i=>`<li>${esc(i)}</li>`).join('');$('dsteps').innerHTML=r.st.map((s,i)=>{const p=r.ph&&r.ph[i];return `<li><div>${esc(s)}${p?`<img src="${esc(p[0])}" alt="${esc(p[1])}" width="1000" height="750">`:''}</div></li>`}).join('');$('dsrc').textContent=r.src||''}
+function open(id){const r=R.find(x=>x.id===id);if(!r)return;fill(r);$('dlg').showModal();$('dlg').scrollTop=0}
 for(const g in F)$(g).addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;on[g]=b.dataset.c;chips();draw();$(g).querySelector('[aria-pressed=true]').focus()});
 $('q').addEventListener('input',draw);
 $('grid').addEventListener('click',e=>{const c=e.target.closest('[data-id]');if(c)open(c.dataset.id)});
@@ -286,7 +297,12 @@ $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 chips();draw();show(0,1);
 function fromLink(){const m=location.hash.match(/^#recipe-(\w+)$/);if(!m||!R.some(r=>r.id===m[1]))return;const c=$('grid').querySelector(`[data-id="${m[1]}"]`);if(c)c.closest('.card').scrollIntoView({block:'center',behavior:'instant'});if($('dlg').open)$('dlg').close();open(m[1])}
 $('dlg').addEventListener('close',()=>{if(!$('dlg').open&&location.hash.startsWith('#recipe-'))history.replaceState(null,'',location.pathname+location.search)});
-addEventListener('hashchange',fromLink);fromLink();
+// ?recipe=id shows one recipe as a page of its own; anything else is the normal site.
+const solo=R.find(r=>r.id===new URLSearchParams(location.search).get('recipe'));
+if(solo){fill(solo);document.documentElement.classList.add('solo');document.title=solo.t+' | Yiming eats';
+const m=document.createElement('main');m.className='sheet';m.append(...$('dlg').querySelectorAll('.dhead,.dbody'));document.querySelector('nav').after(m);
+for(const a of document.querySelectorAll('nav a'))a.href='./'+a.getAttribute('href')}
+else{addEventListener('hashchange',fromLink);fromLink()}
 }
 </script>
 </body>
